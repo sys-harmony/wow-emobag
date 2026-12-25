@@ -1,0 +1,17 @@
+# BigWigs packager: builds the zip players download.
+# The addon lives in Emobag/; docs, tests, tools and repository files stay out of the zip.
+package-as: Emobag
+
+move-folders:
+  Emobag/Emobag: Emobag
+
+ignore:
+  - docs
+  - tests
+  - tools
+  - README.md
+  - LICENSE
+
+manual-changelog:
+  filename: Emobag/CHANGELOG.md
+  markup-type: markdown
