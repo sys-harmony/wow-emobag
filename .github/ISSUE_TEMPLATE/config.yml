@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Emobag on CurseForge
+    url: https://www.curseforge.com/wow/addons/emobag
+    about: Download the addon, read its page or comment there.

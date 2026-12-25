@@ -5,12 +5,13 @@
 <p align="center">
   <a href="https://github.com/sys-harmony/wow-emobag/actions/workflows/tests.yml"><img src="https://github.com/sys-harmony/wow-emobag/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/sys-harmony/wow-emobag/releases"><img src="https://img.shields.io/github/v/release/sys-harmony/wow-emobag?include_prereleases&sort=semver" alt="Latest release"></a>
+  <a href="https://www.curseforge.com/wow/addons/emobag"><img src="https://img.shields.io/curseforge/dt/1903543?label=CurseForge" alt="CurseForge downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/sys-harmony/wow-emobag" alt="MIT license"></a>
 </p>
 
 **Emobag** puts every emote of **World of Warcraft: Forever** in a bag. Each one is an item, with an icon, a tooltip and a quality that rises as you use it. Drag them to your action bars, keep eight of them in your favorite slots, and craft your own `/me` lines. Nothing else, and in 9 languages.
 
-Get it from the [Releases](../../releases) page. Public beta: versions are `0.x.y-beta`.
+Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](https://addons.wago.io/addons/YK9OblNL) or from the [Releases](../../releases) page. Public beta: versions are `0.x.y-beta`.
 
 <p align="center">
   <img src="docs/images/1-bag.png" alt="The bag, with its favorite slots, its tabs and the tooltip of the chicken emote" width="720">
