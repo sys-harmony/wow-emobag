@@ -1,0 +1,29 @@
+<Bindings>
+    <Binding name="EMOBAG_TOGGLE" header="EMOBAG">
+        Emobag_Toggle()
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE1">
+        Emobag_PlayFavorite(1)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE2">
+        Emobag_PlayFavorite(2)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE3">
+        Emobag_PlayFavorite(3)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE4">
+        Emobag_PlayFavorite(4)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE5">
+        Emobag_PlayFavorite(5)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE6">
+        Emobag_PlayFavorite(6)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE7">
+        Emobag_PlayFavorite(7)
+    </Binding>
+    <Binding name="EMOBAG_FAVORITE8">
+        Emobag_PlayFavorite(8)
+    </Binding>
+</Bindings>

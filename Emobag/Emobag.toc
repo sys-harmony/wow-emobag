@@ -1,0 +1,41 @@
+## Interface: 16001
+## Title: Emobag
+## Notes: All your emotes in one bag: drag them to your action bars, craft your own /me, level them up to legendary.
+## Notes-frFR: Toutes tes emotes dans un sac : glisse-les sur tes barres d'action, fabrique tes propres /me, monte-les jusqu'à légendaire.
+## Notes-deDE: Alle deine Emotes in einer Tasche: auf die Aktionsleisten ziehen, eigene /me herstellen und bis legendär steigern.
+## Notes-esES: Todos tus gestos en una bolsa: arrástralos a tus barras de acción, fabrica tus propios /me y súbelos hasta legendario.
+## Notes-esMX: Todos tus gestos en una bolsa: arrástralos a tus barras de acción, fabrica tus propios /me y súbelos hasta legendario.
+## Notes-itIT: Tutte le tue emote in una borsa: trascinale sulle barre delle azioni, crea i tuoi /me e portale fino a leggendario.
+## Notes-ptBR: Todos os seus emotes em uma bolsa: arraste-os para as barras de ação, crie seus próprios /me e leve-os até lendário.
+## Notes-ruRU: Все эмоции в одной сумке: перетаскивайте их на панели команд, создавайте свои /me и доводите до легендарного качества.
+## Notes-koKR: 모든 감정 표현을 가방 하나에: 행동 단축바로 끌어다 놓고, 나만의 /me를 제작하고, 전설 등급까지 올려 보세요.
+## Notes-zhTW: 所有表情都在一個背包裡：拖到快捷列、製作自己的 /me，並把它們提升到傳說品質。
+## Author: sys-harmony
+## Version: @project-version@
+## Category: Chat & Communication
+## IconTexture: Interface\AddOns\Emobag\Media\icon
+## AddonCompartmentFunc: Emobag_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: Emobag_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: Emobag_OnAddonCompartmentLeave
+## SavedVariables: EmobagDB
+## X-License: MIT
+
+Locales\enUS.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhTW.lua
+
+Core.lua
+Emotes.lua
+Quality.lua
+Lines.lua
+Bars.lua
+Bag.lua
+Workshop.lua
+Options.lua
+Minimap.lua

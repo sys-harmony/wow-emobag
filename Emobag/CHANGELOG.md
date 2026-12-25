@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0-beta (2026-12-25)
+
+First public version.
+
+- **The bag.** Every emote of the game in one window, with an icon, sorted into five pouches: Hello there, At the inn, Drama, Silly, To battle. A search box finds them by name or by command, in your language or in English. Open it from the minimap, with `/emobag` or with a key.
+- **Drag and drop.** Drag an emote onto an action bar: Emobag makes the macro for you, and uses the same one next time.
+- **Eight favorite slots** at the top of the bag, each with its own key binding.
+- **Your own /me lines.** Write one, choose an icon, craft it: it becomes an item of the bag, "Made by" you. `{target}`, `{zone}`, `{place}` and `{weapon}` fill themselves in when you play it. Edit a line and its buttons follow.
+- **Quality.** Emotes are common, uncommon, rare, epic then legendary as you use them: 1, 10, 50, 200 and 1,000 times.
+- **Item texts.** 45 emotes come with their own item text, and an effect that does nothing.
+- **9 languages**: English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어, 繁體中文.
