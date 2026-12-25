@@ -19,6 +19,8 @@
 ## AddonCompartmentFuncOnLeave: Emobag_OnAddonCompartmentLeave
 ## SavedVariables: EmobagDB
 ## X-License: MIT
+## X-Curse-Project-ID: 1903543
+## X-Wago-ID: YK9OblNL
 
 Locales\enUS.lua
 Locales\frFR.lua
