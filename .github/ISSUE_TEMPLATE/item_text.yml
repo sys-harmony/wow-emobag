@@ -1,0 +1,26 @@
+name: Item text idea
+description: Suggest a joke for an emote's tooltip, or fix one in your language.
+labels: [item text]
+body:
+  - type: input
+    id: emote
+    attributes:
+      label: Which emote
+      placeholder: /chicken
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: In which language
+      placeholder: English
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Its text
+      description: One or two short sentences, in the style of a real item. Nothing that targets a player, a class or a group of people.
+      placeholder: Removes all dignity for 10 sec. Cannot be dispelled.
+    validations:
+      required: true
