@@ -164,7 +164,7 @@ for word in ([[
 -- The items made from the client's own emotes: { key, token, name, command, search, ... }
 ------------------------------------------------------------------------
 local byToken, owner = {}, {}   -- owner: [folded command] = token of the emote it plays
-ns.emotes, ns.byToken = {}, byToken
+ns.emotes, ns.emotesByName, ns.byToken = {}, {}, byToken
 
 -- Any command of the emote, in small or capital letters: "/dance", "/DANSER"...
 function ns.ItemByCommand(command) return byToken[owner[ns.Fold(command)]] end
@@ -235,9 +235,11 @@ function ns.BuildEmotes()
             byToken[twin] = item
         end
         table.insert(ns.emotes, item)
+        table.insert(ns.emotesByName, item)
     end
     for _, e in ipairs(EMOTES) do add(e[1], e[2], e[3], e[4]) end
     for _, token in ipairs(order) do add(token, "SILLY", UNKNOWN_ICON) end   -- newer than this list
+    table.sort(ns.emotesByName, function(a, b) return ns.Fold(a.command) < ns.Fold(b.command) end)
 end
 
 ------------------------------------------------------------------------

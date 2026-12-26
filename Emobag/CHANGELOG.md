@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Emotes by name.** Two buttons beside the search box switch between the icons and the names: `/bow`, `/bye`, `/wave`... in alphabetical order. The bag remembers your choice, and a search always answers with names.
 - **Commands in your language.** Many emotes showed their English command in a game that is not in English. They now show the one in your language when there is one, with the English one in the tooltip. Both still work in the search box, and the buttons on your bars keep working.
 - **Mixed-up emotes.** In German, Portuguese, Russian, Korean and Chinese, a few emotes share a command, and the button of one played another. Drag these again to get the right one.
 - **`/rude` and `/rasp` are one item.** They were the same gesture twice. The bag keeps the one with a voice, and adds up their uses.

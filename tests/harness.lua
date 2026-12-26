@@ -135,6 +135,7 @@ Only("Texture", "SetVertexColor", function(self, r, g, b) self.vertex = { r, g, 
 Only("FontString", "SetTextColor", function(self, r, g, b) self.color = { r, g, b } end)
 Only("FontString", "SetJustifyH", function() end)
 Only("FontString", "SetJustifyV", function() end)
+Only("FontString", "SetWordWrap", function(self, on) assert(type(on) == "boolean"); self.oneLine = not on end)
 Only("EditBox", "SetAutoFocus", function() end)
 Only("EditBox", "SetMaxBytes", function(self, n) self.maxBytes = n end)
 Only("EditBox", "SetFocus", function(self) self.focused = true end)
@@ -459,12 +460,13 @@ function T.check(condition, what)
     if condition then print("ok   " .. what) else T.failures = T.failures + 1; print("FAIL " .. what) end
 end
 function T.last(list) return list[#list] end
--- Turns the wheel one notch down over the bag. Returns whether the grid moved.
+-- Turns the wheel one notch down over the bag. Returns whether the emotes moved.
 function T.scrollDown()
     local bag = EmobagFrame
-    local before = bag.slots[1].item
+    local first = bag.names[1]:IsShown() and bag.names[1] or bag.slots[1]
+    local before = first.item
     run(bag, "OnMouseWheel", -1)
-    return bag.slots[1].item ~= before
+    return first.item ~= before
 end
 -- The slot of the bag that shows an item, scrolling from the top to find it.
 function T.slot(key)

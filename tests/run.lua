@@ -5,7 +5,7 @@
 --   lua5.1 tests/run.lua           all 10 client languages
 --   lua5.1 tests/run.lua frFR      one language, with the full log
 local LOCALES = { "enUS", "frFR", "deDE", "esES", "esMX", "itIT", "ptBR", "ruRU", "koKR", "zhTW" }
-local SCENARIOS = { "01_login", "02_bag", "03_quality", "04_action_bars", "05_favorites", "06_lines", "07_options" }
+local SCENARIOS = { "01_login", "02_bag", "03_quality", "04_action_bars", "05_favorites", "06_lines", "07_options", "08_names" }
 local here = arg[0]:match("^(.*)[/\\]") or "."
 local addonDir = here .. "/../Emobag/"
 

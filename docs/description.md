@@ -10,7 +10,8 @@ You know `/dance` and `/chicken`. The game has more than 250 others, and nobody 
 
 ## ✦ Features
 
-*   **The bag** — every emote of the game with an icon, sorted into five pouches: Hello there, At the inn, Drama, Silly, To battle. Click one to play it. The search box understands your language and English, with or without accents.
+*   **The bag** — every emote of the game with an icon, sorted into five pouches: Hello there, At the inn, Drama, Silly, To battle. Click one to play it.
+*   **Icons or names** — two buttons switch between the icons and a list of commands in alphabetical order: `/bow`, `/bye`, `/wave`... in the language of your game, with the English one in the tooltip. The search box understands both, with or without accents.
 *   **Drag and drop** — drag an emote onto any action bar. Emobag writes the macro for you and uses the same one next time. An emote's button keeps working even if you turn the addon off.
 *   **8 favorite slots** — at the top of the bag. Drop what you use most, swap them around, and give each slot its own key: it works with the bag closed.
 *   **Your own /me** — write a line, choose an icon, craft it. It becomes an item of your bag, with your name on it. Change your mind later: every button already on your bars follows.
@@ -69,7 +70,8 @@ Tu connais `/danser` et `/poulet`. Le jeu en a plus de 250 autres, et personne n
 
 ## ✦ Fonctions
 
-*   **Le sac** — toutes les emotes du jeu avec une icône, rangées dans cinq poches : Politesses, À l'auberge, Drame, Bêtises, Au combat. Un clic, et l'emote est jouée. La recherche comprend ta langue et l'anglais, avec ou sans accents.
+*   **Le sac** — toutes les emotes du jeu avec une icône, rangées dans cinq poches : Politesses, À l'auberge, Drame, Bêtises, Au combat. Un clic, et l'emote est jouée.
+*   **Icônes ou noms** — deux boutons pour passer des icônes à la liste des commandes, par ordre alphabétique : `/applaudir`, `/aurevoir`, `/danser`... dans la langue de ton jeu, avec la version anglaise dans l'infobulle. La recherche comprend les deux, avec ou sans accents.
 *   **Glisser-déposer** — fais glisser une emote sur n'importe quelle barre d'action. Emobag écrit la macro à ta place et réutilise la même la fois suivante. Le bouton d'une emote marche même si tu désactives l'addon.
 *   **8 cases de favoris** — en haut du sac. Dépose ce que tu utilises le plus, échange les places, et donne une touche à chaque case : elle marche même sac fermé.
 *   **Tes propres /me** — écris une phrase, choisis une icône, fabrique-la. Elle devient un objet de ton sac, avec ton nom dessus. Tu changes d'avis ? Modifie-la : tous les boutons déjà sur tes barres suivent.

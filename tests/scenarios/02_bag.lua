@@ -17,15 +17,18 @@ local shop = bag.workshop
 local parts = {}
 local function part(name, w) parts[#parts + 1] = { name = name, rect = { Rect(w) }, w = w } end
 part("search", bag.SearchBox); part("scroll bar", bag.ScrollBar)
+part("icons button", bag.views[1]); part("names button", bag.views[2])
 for i, s in ipairs(bag.favorites) do part("favorite " .. i, s) end
 for i, s in ipairs(bag.slots) do part("slot " .. i, s) end
+for i, s in ipairs(bag.names) do part("name " .. i, s) end
 part("title", bag.Title); part("icon", shop.Icon); part("input", shop.Input); part("preview", shop.Preview)
 part("words", shop.Words); part("say", shop.Say); part("craft", shop.Make)
 local function checkLayout(what)
     local bad
     for i, a in ipairs(parts) do
         local r = { Rect(a.w) }
-        a.rect = r
+        a.rect = a.w:IsVisible() and r or { 0, 0, 0, 0 }
+        if not a.w:IsVisible() then r = { 8, 22, 8, 22 } end   -- the view not in use
         if r[1] < 8 or r[2] < 22 or r[3] > bag.width - 8 or r[4] > bag.height - 6 then bad = a.name .. " sticks out" end
         for j = 1, i - 1 do
             local o = parts[j].rect
@@ -39,6 +42,12 @@ for _, tab in ipairs(bag.tabs) do
     click(tab)
     checkLayout("tab " .. tab.category)
 end
+click(bag.tabs[1])
+click(bag.views[2])
+check(bag.names[1]:IsShown() and not bag.slots[1]:IsShown(), "a button shows the names")
+checkLayout("the names have their place")
+click(bag.views[1])
+check(bag.slots[1]:IsShown() and not bag.names[1]:IsShown(), "the other one goes back to the icons")
 local _, lastTabTop, _, lastTabBottom = Rect(bag.tabs[#bag.tabs])
 check(lastTabTop > 0 and lastTabBottom < bag.height, "the tabs fit along the side")
 check(T.TextWidth(L.CRAFT_HINT, 10) < shop.Input.width - 20, "the hint fits in the /me box")
@@ -86,22 +95,30 @@ check(bag.slots[1].item.key ~= "CHICKEN", "a refresh does not lose the place")
 
 T.section("search")
 bag.SearchBox:SetText("chick")
-check(bag.slots[1].item.key == "CHICKEN" and bag.slots[2].item == nil, "finds an emote by its English command")
+local found = bag.names
+check(found[1].item.key == "CHICKEN" and not found[2]:IsShown() and not bag.slots[1]:IsShown(), "finds an emote by its English command, and shows its name")
+check(found[1].Name.text == ns.byToken.CHICKEN.command and not ns.db.names, "without changing the player's view")
 check(bag.Title.text == L.SEARCH_RESULTS and not bag.tabs[6].checked, "a search looks in the whole bag")
 bag.SearchBox:SetText(ns.E.HUG[1]:upper())
-local first = bag.slots[1].item
-check(first and first.key == "HUG", "finds an emote by its name, capitals or not")
+local hug
+for _, row in ipairs(found) do if row.item and row.item.key == "HUG" then hug = row end end
+check(hug and #hug.Name.text > 1, "finds an emote by its name, capitals or not")   -- /chug comes first in English
 if T.LOCALE == "frFR" then
     bag.SearchBox:SetText("calin")
-    check(bag.slots[1].item and bag.slots[1].item.key == "HUG", "accents do not matter")
+    check(found[1].item and found[1].item.key == "HUG", "accents do not matter")
+    bag.SearchBox:SetText("oom")
+    check(found[1].item.key == "OOM" and found[1].Name.text == "/pdm" and not found[2]:IsShown(), "/pdm and /oom are one and the same")
 elseif T.LOCALE == "ruRU" then
     bag.SearchBox:SetText("ОБЪЯТИЕ")
-    check(bag.slots[1].item and bag.slots[1].item.key == "HUG", "Cyrillic capitals do not matter")
+    check(found[1].item and found[1].item.key == "HUG", "Cyrillic capitals do not matter")
 end
 bag.SearchBox:SetText("xyzzy")
 check(bag.Empty.shown and bag.Empty.text == L.EMPTY_SEARCH, "says when nothing matches")
 click(bag.tabs[1])
-check(bag.SearchBox.text == "" and not bag.Empty.shown, "a tab ends the search")
+check(bag.SearchBox.text == "" and not bag.Empty.shown and bag.slots[1]:IsShown(), "a tab ends the search, back to the icons")
+bag.SearchBox:SetText("chick")
+click(bag.views[1])
+check(bag.SearchBox.text == "" and bag.slots[1]:IsShown(), "so does the icons button")
 
 T.section("tooltips")
 local tip = T.hover(T.slot("CHICKEN"))

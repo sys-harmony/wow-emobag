@@ -1,4 +1,4 @@
--- Emobag - Bag: the window, its favorite slots, its tabs and its scrolling grid of emotes
+-- Emobag - Bag: the window, its favorite slots, its tabs and its emotes, as icons or by name
 local ADDON, ns = ...
 local L = ns.L
 
@@ -7,6 +7,8 @@ local WIDTH, HEIGHT, LEFT = 380, 456, 14
 local INNER_WIDTH = WIDTH - 2 * LEFT
 local GRID_WIDTH, GRID_HEIGHT = COLUMNS * (SLOT + GAP) - GAP, ROWS * (SLOT + GAP) - GAP
 local FAVORITES_Y, GRID_Y = -75, -139
+local NAME_COLUMNS, NAME_ROWS, NAME_HEIGHT, NAME_GAP = 2, 8, 23, 3   -- as tall as the grid of icons
+local NAME_WIDTH = (GRID_WIDTH - GAP) / 2
 local ICONS = "Interface\\Icons\\"
 ns.ICONS, ns.BAG_LEFT, ns.BAG_INNER_WIDTH = ICONS, LEFT, INNER_WIDTH
 
@@ -20,13 +22,17 @@ local bag
 local category = "ALL"
 local items = {}             -- what the tab or the search shows
 local top, lastTop = 0, 0    -- rows above the first visible one: now, and at the bottom
+local ICON_VIEW = { columns = COLUMNS, rows = ROWS }   -- slots: filled by CreateBag
+local NAME_VIEW = { columns = NAME_COLUMNS, rows = NAME_ROWS }
+local view = ICON_VIEW
 
 ------------------------------------------------------------------------
 -- What the bag shows
 ------------------------------------------------------------------------
--- A search looks in the whole bag, whatever the tab.
+-- A search looks in the whole bag, whatever the tab, and always answers by name.
 local function VisibleItems()
     local search = ns.Fold(strtrim(bag.SearchBox:GetText() or ""))
+    local byName = search ~= "" or ns.db.names
     local found = {}
     local function add(list)
         for _, item in ipairs(list) do
@@ -38,8 +44,13 @@ local function VisibleItems()
         end
     end
     add(ns.LineItems())
-    add(ns.emotes)
-    return found, search ~= ""
+    add(byName and ns.emotesByName or ns.emotes)
+    return found, byName and NAME_VIEW or ICON_VIEW, search ~= ""
+end
+
+-- What to type to play it.
+local function CommandOf(item)
+    return item.command or "/me " .. ns.ToLocal(item.line.text)
 end
 
 ------------------------------------------------------------------------
@@ -177,38 +188,16 @@ local function OnSlotClick(slot, button)
     end
 end
 
-local function CreateSlot(parent, favorite)
+-- What an icon and a name have in common.
+local function CreateItemButton(parent, width, height)
     local slot = CreateFrame("Button", nil, parent)
-    slot:SetSize(SLOT, SLOT)
-    slot.favorite = favorite
+    slot:SetSize(width, height)
     slot:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     slot:RegisterForDrag("LeftButton")
-
-    local empty = slot:CreateTexture(nil, "BACKGROUND")
-    empty:SetTexture("Interface\\Buttons\\UI-EmptySlot")
-    empty:SetSize(64, 64)
-    empty:SetPoint("CENTER", 0, -1)
-
     slot.Icon = slot:CreateTexture(nil, "ARTWORK")
-    slot.Icon:SetAllPoints()
-
     slot.Border = slot:CreateTexture(nil, "OVERLAY")
     slot.Border:SetTexture("Interface\\Common\\WhiteIconFrame")
-    slot.Border:SetAllPoints()
-
-    slot.Count = slot:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
-    slot.Count:SetPoint("BOTTOMRIGHT", -3, 2)
-
-    if favorite then
-        slot.Star = slot:CreateTexture(nil, "ARTWORK")
-        slot.Star:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_1")
-        slot.Star:SetSize(18, 18)
-        slot.Star:SetPoint("CENTER")
-        slot.Star:SetAlpha(.3)
-    end
-
     slot:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-    slot:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
     slot:SetScript("OnClick", OnSlotClick)
     slot:SetScript("OnReceiveDrag", OnDrop)
     slot:SetScript("OnDragStart", function(self)
@@ -221,6 +210,51 @@ local function CreateSlot(parent, favorite)
     return slot
 end
 
+local function CreateSlot(parent, favorite)
+    local slot = CreateItemButton(parent, SLOT, SLOT)
+    slot.favorite = favorite
+    local empty = slot:CreateTexture(nil, "BACKGROUND")
+    empty:SetTexture("Interface\\Buttons\\UI-EmptySlot")
+    empty:SetSize(64, 64)
+    empty:SetPoint("CENTER", 0, -1)
+
+    slot.Icon:SetAllPoints()
+    slot.Border:SetAllPoints()
+    slot.Count = slot:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+    slot.Count:SetPoint("BOTTOMRIGHT", -3, 2)
+
+    if favorite then
+        slot.Star = slot:CreateTexture(nil, "ARTWORK")
+        slot.Star:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_1")
+        slot.Star:SetSize(18, 18)
+        slot.Star:SetPoint("CENTER")
+        slot.Star:SetAlpha(.3)
+    end
+
+    slot:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
+    return slot
+end
+
+local function CreateNameRow(parent)
+    local row = CreateItemButton(parent, NAME_WIDTH, NAME_HEIGHT)
+    row:Hide()
+    local back = row:CreateTexture(nil, "BACKGROUND")
+    back:SetColorTexture(1, 1, 1, .04)
+    back:SetAllPoints()
+    row.Icon:SetSize(NAME_HEIGHT, NAME_HEIGHT)
+    row.Icon:SetPoint("LEFT")
+    row.Border:SetAllPoints(row.Icon)
+    row.Count = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.Count:SetPoint("RIGHT", -5, 0)
+    row.Count:SetAlpha(.6)
+    row.Name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    row.Name:SetPoint("LEFT", row.Icon, "RIGHT", 6, 0)
+    row.Name:SetPoint("RIGHT", row.Count, "LEFT", -4, 0)
+    row.Name:SetJustifyH("LEFT")
+    row.Name:SetWordWrap(false)   -- a long /me ends with "..."
+    return row
+end
+
 local function FillSlot(slot, item)
     slot.item = item
     slot.Icon:SetShown(item ~= nil)
@@ -229,7 +263,12 @@ local function FillSlot(slot, item)
     local quality = ns.QualityFor(uses)
     slot.Border:SetShown(item ~= nil and quality >= 2)
     slot.Count:SetText(uses > 9999 and "*" or uses > 0 and tostring(uses) or "")
+    if slot.Name then slot:SetShown(item ~= nil) end
     if not item then return end
+    if slot.Name then
+        slot.Name:SetText(CommandOf(item))
+        slot.Name:SetTextColor(ns.QualityColor(math.max(quality, 1)))
+    end
     slot.Icon:SetTexture(ICONS .. item.icon)
     slot.Border:SetVertexColor(ns.QualityColor(quality))
 end
@@ -238,15 +277,22 @@ end
 -- Drawing the bag
 ------------------------------------------------------------------------
 local function ShowRows()
-    for i, slot in ipairs(bag.slots) do
-        FillSlot(slot, items[top * COLUMNS + i])
+    for i, slot in ipairs(view.slots) do
+        FillSlot(slot, items[top * view.columns + i])
         if GameTooltip:IsShown() and GameTooltip:IsOwned(slot) then   -- another item is under the mouse
             if slot.item then ShowTooltip(slot) else GameTooltip:Hide() end
         end
     end
 end
 
--- The bar moves freely, the grid by whole rows.
+local function UseView(new)
+    if new == view then return end
+    for _, slot in ipairs(view.slots) do slot:Hide() end
+    view = new
+    for _, slot in ipairs(view.slots) do slot:Show() end
+end
+
+-- The bar moves freely, the emotes by whole rows.
 local function OnScroll(_, percentage)
     local row = math.floor(percentage * lastTop + .5)
     if row == top then return end
@@ -261,13 +307,14 @@ function ns.RefreshBag()
         FillSlot(slot, key and ns.ItemByKey(key) or nil)
     end
 
-    local searching
-    items, searching = VisibleItems()
-    local rows = math.ceil(#items / COLUMNS)
-    lastTop = math.max(0, rows - ROWS)
+    local visible, wanted, searching = VisibleItems()
+    items = visible
+    UseView(wanted)
+    local rows = math.ceil(#items / view.columns)
+    lastTop = math.max(0, rows - view.rows)
     top = math.min(top, lastTop)
     local scrolls = lastTop > 0
-    bag.ScrollBar:SetVisibleExtentPercentage(scrolls and ROWS / rows or 1)
+    bag.ScrollBar:SetVisibleExtentPercentage(scrolls and view.rows / rows or 1)
     bag.ScrollBar:SetPanExtentPercentage(scrolls and 1 / lastTop or 0)   -- an arrow moves one row
     bag.ScrollBar:SetScrollPercentage(scrolls and top / lastTop or 0)
     ShowRows()
@@ -276,11 +323,22 @@ function ns.RefreshBag()
     bag.Empty:SetShown(#items == 0)
     bag.Empty:SetText(searching and L.EMPTY_SEARCH or L.EMPTY_MINE)
     for _, tab in ipairs(bag.tabs) do tab:SetChecked(not searching and tab.category == category) end
+    for _, button in ipairs(bag.views) do
+        button.Current:SetShown(button.view == view)
+        button:SetAlpha(button.view == view and 1 or .5)
+    end
 end
 
 function ns.ShowCategory(name)
     category, top = name, 0
     if bag.SearchBox:GetText() ~= "" then bag.SearchBox:SetText("") end
+    ns.RefreshBag()
+end
+
+-- Going back to the icons ends a search, which only answers by name.
+local function ChooseView(new)
+    ns.db.names, top = new == NAME_VIEW, 0
+    if new == ICON_VIEW and bag.SearchBox:GetText() ~= "" then bag.SearchBox:SetText("") end
     ns.RefreshBag()
 end
 
@@ -311,6 +369,34 @@ local function CreateTab(parent, index, name, icon)
     end)
     tab:SetScript("OnLeave", function() GameTooltip:Hide() end)
     return tab
+end
+
+-- Its drawing is made of small rectangles: { width, height, x, y } from the center.
+local function CreateViewButton(parent, new, text, drawing)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(22, 22)
+    button.view = new
+    button.Current = button:CreateTexture(nil, "BACKGROUND")
+    button.Current:SetColorTexture(1, .82, 0, .25)
+    button.Current:SetAllPoints()
+    for _, part in ipairs(drawing) do
+        local shape = button:CreateTexture(nil, "ARTWORK")
+        shape:SetColorTexture(1, .82, 0)
+        shape:SetSize(part[1], part[2])
+        shape:SetPoint("CENTER", part[3], part[4])
+    end
+    button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+    button:SetScript("OnClick", function()
+        ns.PlayKit("IG_CHARACTER_INFO_TAB")
+        ChooseView(new)
+    end)
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(text)
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return button
 end
 
 function ns.CreateDivider(parent, y)
@@ -357,17 +443,24 @@ local function CreateBag()
     table.insert(UISpecialFrames, "EmobagFrame")   -- closes with Escape
 
     f.SearchBox = CreateFrame("EditBox", nil, f, "SearchBoxTemplate")
-    f.SearchBox:SetSize(WIDTH - LEFT - 74, 20)
+    f.SearchBox:SetSize(WIDTH - LEFT - 74 - 52, 20)
     f.SearchBox:SetPoint("TOPLEFT", 74, -31)
     f.SearchBox:HookScript("OnTextChanged", function()
         top = 0
         ns.RefreshBag()
     end)
 
+    f.views = {
+        CreateViewButton(f, ICON_VIEW, L.VIEW_ICONS, { { 5, 5, -4, 4 }, { 5, 5, 4, 4 }, { 5, 5, -4, -4 }, { 5, 5, 4, -4 } }),
+        CreateViewButton(f, NAME_VIEW, L.VIEW_NAMES, { { 14, 2, 0, 5 }, { 14, 2, 0, 0 }, { 14, 2, 0, -5 } }),
+    }
+    for i, button in ipairs(f.views) do button:SetPoint("TOPLEFT", WIDTH - LEFT - 46 + (i - 1) * 24, -30) end
+
     local label = f:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
     label:SetPoint("TOPLEFT", LEFT, -60)
     label:SetText(L.FAVORITES)
-    f.favorites, f.slots, f.tabs = {}, {}, {}
+    f.favorites, f.slots, f.names, f.tabs = {}, {}, {}, {}
+    ICON_VIEW.slots, NAME_VIEW.slots = f.slots, f.names
     for i = 1, COLUMNS do
         local slot = CreateSlot(f, i)
         slot:SetPoint("TOPLEFT", LEFT + (i - 1) * (SLOT + GAP), FAVORITES_Y)
@@ -382,6 +475,12 @@ local function CreateBag()
         local column, row = (i - 1) % COLUMNS, math.floor((i - 1) / COLUMNS)
         slot:SetPoint("TOPLEFT", LEFT + column * (SLOT + GAP), GRID_Y - row * (SLOT + GAP))
         f.slots[i] = slot
+    end
+    for i = 1, NAME_COLUMNS * NAME_ROWS do
+        local row = CreateNameRow(f)
+        local x, y = (i - 1) % NAME_COLUMNS, math.floor((i - 1) / NAME_COLUMNS)
+        row:SetPoint("TOPLEFT", LEFT + x * (NAME_WIDTH + GAP), GRID_Y - y * (NAME_HEIGHT + NAME_GAP))
+        f.names[i] = row
     end
     f.ScrollBar = CreateFrame("EventFrame", nil, f, "MinimalScrollBar")
     f.ScrollBar:SetHeight(GRID_HEIGHT)

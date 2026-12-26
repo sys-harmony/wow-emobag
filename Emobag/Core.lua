@@ -11,6 +11,7 @@ local SCHEMA = 2
 local DEFAULTS = {
     showMinimap = true, minimapAngle = 180,
     sound = true, announce = true, closeOnUse = false,
+    names = false,    -- the bag shows the emotes by name, not as icons
     uses = {},        -- [key] = times played
     favorites = {},   -- [slot 1-8] = key
     lines = {},       -- { id =, text =, icon =, by = }, oldest first; words as {target}, {zone}...

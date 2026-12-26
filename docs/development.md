@@ -23,7 +23,7 @@ Everything below lives in `Emobag/`, the addon folder.
 | `Quality.lua` | Counting uses, and the quality they give |
 | `Lines.lua` | The player's `/me` lines: words that fill themselves in, crafting, playing |
 | `Bars.lua` | The macros behind drag and drop |
-| `Bag.lua` | The window: favorite slots, tabs, scrolling grid, search, tooltips, right-click menu |
+| `Bag.lua` | The window: favorite slots, tabs, the emotes as icons or by name, search, tooltips, right-click menu |
 | `Workshop.lua` | The bottom of the window, where `/me` lines are written |
 | `Options.lua` | Options panel, add-ons menu button, key bindings |
 | `Minimap.lua` | The minimap button |

@@ -24,7 +24,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](htt
 - **Lines that stay editable.** A `/me` button calls the line by number: edit the line and every button follows. Numbers are never reused, so an old button cannot play the wrong line ([`Lines.lua`](Emobag/Lines.lua)).
 - **Every use counts.** Uses are counted where the game plays emotes, whether they come from the bag, a macro, the chat box or another addon ([`Quality.lua`](Emobag/Quality.lua)).
 - **Forever's rules.** Names the game keeps secret are never read, chat lockdowns are announced rather than hit, and nothing is dragged in combat.
-- **Tested in every client language.** A fake WoW client loads the addon from its TOC on Lua 5.1 and plays 7 scenarios in one game, in all 10 client languages. It also measures the window: nothing may overlap or stick out, in German or in Korean.
+- **Tested in every client language.** A fake WoW client loads the addon from its TOC on Lua 5.1 and plays 8 scenarios in one game, in all 10 client languages. It also measures the window: nothing may overlap or stick out, in German or in Korean.
 
 ## Repository layout
 
