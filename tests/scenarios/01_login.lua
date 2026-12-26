@@ -25,6 +25,27 @@ end
 check(texts == 45, "45 emotes with their own text, " .. texts .. " found")
 check(#seen.chat == 0, "nothing printed at login")
 
+T.section("one command for each emote")
+local taken, wrong = {}, nil
+for _, item in ipairs(ns.emotes) do
+    if T.plays(item.command) ~= item.token or taken[item.command:lower()] then wrong = item.command end
+    taken[item.command:lower()] = true
+end
+check(not wrong, "it plays that emote and no other" .. (wrong and ": " .. wrong or ""))
+local burp, oom = ns.byToken.BURP, ns.byToken.OOM
+if T.LOCALE == "frFR" then
+    check(burp.command == "/roter" and burp.english == "/burp" and burp.name == ns.E.BURP[1], "in the client's language, even listed after the English one")
+    check(oom.command == "/pdm" and oom.english == "/oom", "with the English one beside it")
+    check(ns.byToken.BONK.command == "/taptête" and ns.byToken.OOPS.command == "/oops", "a shared command goes to the emote it plays")
+else
+    check(burp.command == "/burp" and burp.english == nil, "nothing beside it when the client only has English")
+end
+if T.LOCALE == "deDE" then
+    check(ns.byToken.CONFUSED.command == "/confused" and ns.byToken.PUZZLE.command == "/verwirrt" and ns.byToken.PAT.command == "/pat",
+        "a shared command goes to the emote it plays, capitals or not")
+end
+check(ns.ItemByCommand("/burp") == burp and ns.ItemByCommand("/BURP") == burp, "every command still leads to its emote")
+
 T.section("the next logins")
 -- LoadData on what an earlier session saved, before the real data goes back in place.
 local mine = EmobagDB

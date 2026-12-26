@@ -35,7 +35,9 @@ The text of the CurseForge and Wago page is in `docs/description.md`, English fi
 
 Everything in the bag is an item: a table with `key`, `category`, `icon`, `name` and `search`. An emote also has `token` and `command`, a line has `line`. The key is what gets saved: the emote's token (`CHICKEN`) or `me:<number>`.
 
-The client's emotes are read at login from its own globals (`EMOTE1_TOKEN`, `EMOTE1_CMD1`...). An emote the client lacks is left out; one that `Emotes.lua` does not know goes to the Silly pouch with a default icon.
+The client's emotes are read at login from its own globals (`EMOTE1_TOKEN`, `EMOTE1_CMD1`...). Most emotes have several commands, in the client's language and in English, in no fixed order; two emotes can share one, and the game then plays the last of them. `MainCommand` picks the one to show and to put in macros: a command that plays this emote and no other, in the client's language if there is one. `ENGLISH` in `Emotes.lua` tells the English ones.
+
+An emote the client lacks is left out; one that `Emotes.lua` does not know goes to the Silly pouch with a default icon.
 
 ## Saved data
 

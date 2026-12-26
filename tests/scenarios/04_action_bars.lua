@@ -24,6 +24,9 @@ T.section("the player's own macros")
 table.insert(S.macros.account, 1, { name = "AAA", icon = "x", body = ns.byToken.BOW.command .. "\n" })
 drag(T.slot("BOW"))
 check(T.last(bars).name == "AAA", "one that does the same is used as it is")
+table.insert(S.macros.account, 1, { name = "AAB", icon = "x", body = "/burp" })
+drag(T.slot("BURP"))
+check(T.last(bars).name == "AAB", "even with another command of the emote")
 
 T.section("every item can be dragged")
 local held = S.macros

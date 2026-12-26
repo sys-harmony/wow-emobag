@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Commands in your language.** Many emotes showed their English command in a game that is not in English. They now show the one in your language when there is one, with the English one in the tooltip. Both still work in the search box, and the buttons on your bars keep working.
+- **Mixed-up emotes.** In German, Portuguese, Russian, Korean and Chinese, a few emotes share a command, and the button of one played another. Drag these again to get the right one.
+
 ## 0.2.0-beta (2026-12-26)
 
 - **A scroll bar.** The bag scrolls from top to bottom, with the bar or the mouse wheel: no more pages to turn. The search box is wider.

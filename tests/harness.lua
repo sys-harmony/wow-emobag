@@ -296,17 +296,26 @@ C_ChatInfo = {
 }
 
 -- The emotes this client knows: every token of the addon but one, and one the addon has never heard of.
-local LOCAL_COMMANDS = { frFR = { CHICKEN = "/poulet", DANCE = "/danse" }, ruRU = { CHICKEN = "/курица" }, koKR = { CHICKEN = "/닭" } }
+-- As in the game, a client in another language lists its own commands and the English ones, in no
+-- fixed order, and two emotes may share one. These come from the game's data.
+local LOCAL_COMMANDS = {
+    frFR = { CHICKEN = { "/poulet", "/flap", "/chicken" }, DANCE = { "/danser", "/dance" }, OOM = { "/pdm", "/oom" },
+             BURP = { "/burp", "/roter", "/belch" }, OOPS = { "/oups", "/oops" }, BONK = { "/taptête", "/oups", "/bonk" } },
+    deDE = { CONFUSED = { "/verwirrt", "/confused" }, PUZZLE = { "/verwirrt", "/puzzled" }, PAT = { "/Klaps", "/pat" },
+             SMACK = { "/klaps", "/smack" } },
+    ruRU = { CHICKEN = { "/курица", "/chicken" }, HELLO = { "/привет", "/hello" }, GREET = { "/привет", "/greet" } },
+    koKR = { CHICKEN = { "/닭", "/chicken" } },
+}
 MAXEMOTEINDEX = 400
 local function LoadClientEmotes(source)
     local index = 0
     local function add(token)
         index = index + 1
         local english = "/" .. token:lower()
-        local own = (LOCAL_COMMANDS[LOCALE] or {})[token]
         _G["EMOTE" .. index .. "_TOKEN"] = token
-        _G["EMOTE" .. index .. "_CMD1"] = own or english
-        if own then _G["EMOTE" .. index .. "_CMD2"] = english end
+        for j, command in ipairs((LOCAL_COMMANDS[LOCALE] or {})[token] or { english, english }) do
+            _G["EMOTE" .. index .. "_CMD" .. j] = command
+        end
     end
     for token in source:gmatch('{ "(%u+)", "%u+", "[%w_&]+"') do if token ~= "TWIDDLE" then add(token) end end
     add("UNUSED")
@@ -358,16 +367,24 @@ function PickupMacro(index) assert(not S.combat, "blocked in combat"); S.cursor 
 function GetCursorInfo() if S.cursor then return "macro", IndexOf(S.cursor) end end
 function ClearCursor() S.cursor = nil end
 
+-- The emote a command plays: when two share it, the game keeps the last one.
+local function plays(command)
+    local token
+    for i = 1, MAXEMOTEINDEX do
+        local j = 1
+        while _G["EMOTE" .. i .. "_CMD" .. j] do
+            if _G["EMOTE" .. i .. "_CMD" .. j]:lower() == command:lower() then token = _G["EMOTE" .. i .. "_TOKEN"] end
+            j = j + 1
+        end
+    end
+    return token
+end
+
 -- What the game does with a line typed in the chat or run by a macro.
 local function typed(text)
     local command, rest = text:match("^(%S+)%s*(.-)$")
     if command:lower() == SLASH_EMOBAG1 or command:lower() == SLASH_EMOBAG2 then return SlashCmdList.EMOBAG(rest) end
-    for i = 1, MAXEMOTEINDEX do
-        for j = 1, 2 do
-            if _G["EMOTE" .. i .. "_CMD" .. j] == command then return C_ChatInfo.PerformEmote(_G["EMOTE" .. i .. "_TOKEN"], "") end
-        end
-    end
-    error("unknown command " .. command)
+    return C_ChatInfo.PerformEmote(plays(command) or error("unknown command " .. command), "")
 end
 
 -- Tooltip, menus, popups
@@ -434,7 +451,7 @@ local function fire(event, ...)
 end
 
 local T = { S = S, seen = seen, ns = ns, bars = bars, SECRET = SECRET, LOCALE = LOCALE, failures = 0,
-            fire = fire, click = click, drag = drag, hover = hover, choose = choose, accept = accept, typed = typed,
+            fire = fire, click = click, drag = drag, hover = hover, choose = choose, accept = accept, typed = typed, plays = plays,
             run = run, Rect = Rect, TextWidth = TextWidth }
 function T.section(name) print("== " .. name) end
 function T.check(condition, what)

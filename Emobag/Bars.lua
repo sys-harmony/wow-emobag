@@ -22,15 +22,6 @@ local function EachMacro(visit)
     end
 end
 
--- A macro of the player's own that does the same is used as it is.
-local function FindMacro(item)
-    local body = BodyOf(item)
-    return EachMacro(function(index)
-        local _, _, text = GetMacroInfo(index)
-        return type(text) == "string" and strtrim(text) == body
-    end)
-end
-
 function ns.ItemFromMacro(index)
     local _, _, body = GetMacroInfo(index)
     if type(body) ~= "string" then return end
@@ -38,6 +29,14 @@ function ns.ItemFromMacro(index)
     local id = body:match("^/emobag (%d+)$")
     if id then return ns.ItemByKey("me:" .. id) end
     return ns.ItemByCommand(body)
+end
+
+-- A macro of the player's own that does the same, by any of its commands, is used as it is.
+local function FindMacro(item)
+    return EachMacro(function(index)
+        local found = ns.ItemFromMacro(index)
+        return found and found.key == item.key
+    end)
 end
 
 local fresh   -- index of the macro made for the drag under way, nil when it already existed

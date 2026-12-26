@@ -146,26 +146,38 @@ local EMOTES = {
 local UNKNOWN_ICON = "INV_Misc_QuestionMark"
 local ENEMY_CRY = { FORTHEALLIANCE = "Horde", FORTHEHORDE = "Alliance" }   -- the cry of the other side
 
+-- The client lists an emote's commands in its own language and in English, in no fixed order.
+-- English ones are the tokens and these words.
+local ENGLISH = {}
+for word in ([[
+    applause attacktarget bad belch blood blow bravo brow cat catty chew cong congrats disappointed
+    disappointment doh doom excited eyeroll farewell fear feast fist flap followme food glad goodbye
+    grats greetings hi holdit holler impatient knuckles lavish lay lie liedown lol mad objection pack
+    palm peon pest pick pizza puzzled question rawr rdy retreat shindig shush silly sob sorry spoon
+    strong strut thanks threat ty volunteer weep wicked wickedly woot wrath yay yes
+]]):gmatch("%a+") do ENGLISH[word] = true end
+
 ------------------------------------------------------------------------
 -- The items made from the client's own emotes: { key, token, name, command, search, ... }
 ------------------------------------------------------------------------
-local byToken, byCommand = {}, {}
+local byToken, owner = {}, {}   -- owner: [folded command] = token of the emote it plays
 ns.emotes, ns.byToken = {}, byToken
 
--- Any command of the emote, in small or capital letters: "/dance", "/DANSE"...
-function ns.ItemByCommand(command) return byCommand[ns.Fold(command)] end
+-- Any command of the emote, in small or capital letters: "/dance", "/DANSER"...
+function ns.ItemByCommand(command) return byToken[owner[ns.Fold(command)]] end
 
 -- "/chicken" -> "Chicken". Only plain letters: Lua cannot capitalize the others.
 local function NameFromCommand(command)
     return (command:gsub("^/", ""):gsub("^%l", string.upper))
 end
 
--- token -> its commands in the client's language, the main one first
+-- token -> its commands. When two emotes share a command, the game plays the last one.
 local function ClientCommands()
     local commands, order = {}, {}
     for i = 1, MAXEMOTEINDEX or 700 do
         local token = _G["EMOTE" .. i .. "_TOKEN"]
         if token and token ~= "UNUSED" then
+            ENGLISH[token:lower()] = true
             local j = 1
             local command = _G["EMOTE" .. i .. "_CMD1"]
             while command do
@@ -174,12 +186,29 @@ local function ClientCommands()
                     order[#order + 1] = token
                 end
                 table.insert(commands[token], command)
+                owner[ns.Fold(command)] = token
                 j = j + 1
                 command = _G["EMOTE" .. i .. "_CMD" .. j]
             end
         end
     end
     return commands, order
+end
+
+-- The command to show and to put in macros: one that plays this emote and no other, in the
+-- client's language if there is one. Returns the English one too when it is not that one.
+local function MainCommand(token, known)
+    local own, english
+    for _, command in ipairs(known) do
+        if owner[ns.Fold(command)] == token then
+            if ENGLISH[command:sub(2):lower()] then
+                english = english or command
+            else
+                own = own or command
+            end
+        end
+    end
+    return own or english or known[1], own and english
 end
 
 function ns.BuildEmotes()
@@ -189,13 +218,14 @@ function ns.BuildEmotes()
         local known = commands[token]
         if not known or byToken[token] or ENEMY_CRY[token] == faction then return end
         local own = ns.E[token]
+        local command, english = MainCommand(token, known)
         local item = {
             key = token, token = token, category = category, icon = icon, bind = bind,
-            command = known[1], name = own and own[1] or NameFromCommand(known[1]), use = own and own[2],
+            command = command, english = english,
+            name = own and own[1] or NameFromCommand(command), use = own and own[2],
         }
         item.search = ns.Fold(item.name .. "\n" .. table.concat(known, "\n") .. "\n" .. token)
         byToken[token] = item
-        for _, command in ipairs(known) do byCommand[ns.Fold(command)] = byCommand[ns.Fold(command)] or item end
         table.insert(ns.emotes, item)
     end
     for _, e in ipairs(EMOTES) do add(e[1], e[2], e[3], e[4]) end

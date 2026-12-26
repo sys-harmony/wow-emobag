@@ -66,7 +66,8 @@ local function ShowTooltip(slot)
         end
     else
         if item.bind then GameTooltip:AddLine(L["BIND_" .. item.bind], 1, 1, 1) end
-        GameTooltip:AddDoubleLine(L.TYPE_EMOTE, item.command, 1, 1, 1, 1, 1, 1)
+        local english = item.english and "  |cff999999" .. item.english .. "|r" or ""
+        GameTooltip:AddDoubleLine(L.TYPE_EMOTE, item.command .. english, 1, 1, 1, 1, 1, 1)
         GameTooltip:AddLine(onUse .. " " .. (item.use or L.USE_DEFAULT), 0, 1, 0, true)
     end
     if nextQuality then

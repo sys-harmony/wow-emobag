@@ -107,6 +107,9 @@ T.section("tooltips")
 local tip = T.hover(T.slot("CHICKEN"))
 check(tip[1] == ns.E.CHICKEN[1] and tip[2] == L.BIND_SHAME and tip[4] == "Use: " .. ns.E.CHICKEN[2], "the chicken reads like an item")
 check(tip[5] == L.PROGRESS:format(0, 1, "|cffffffffCommon|r"), "what the next quality takes: " .. tip[5])
+if T.LOCALE == "frFR" then
+    check(tip[3] == L.TYPE_EMOTE .. "\t/poulet  |cff999999/flap|r", "the English command stands beside the French one: " .. tip[3])
+end
 tip = T.hover(T.slot("AGREE"))
 check(tip[1] == "Agree" and tip[3] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
 tip = T.hover(T.slot("me:1"))

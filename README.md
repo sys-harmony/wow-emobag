@@ -19,7 +19,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](htt
 
 ## Highlights
 
-- **The client's own emotes.** The list is read from the game at login, so commands are always in the player's language, and an emote added by a patch shows up without an update. The addon only adds a category, an icon and, for 45 of them, an item text ([`Emotes.lua`](Emobag/Emotes.lua)).
+- **The client's own emotes.** The list is read from the game at login, with each command in the player's language, and an emote added by a patch shows up without an update. The addon only adds a category, an icon and, for 45 of them, an item text ([`Emotes.lua`](Emobag/Emotes.lua)).
 - **Drag and drop through macros.** Emotes have no place on an action bar of their own: the addon writes a macro when a drag starts, reuses any macro that already does the same, and deletes the new one if it never leaves the bag ([`Bars.lua`](Emobag/Bars.lua)). An emote's macro is its plain command, so it works without the addon.
 - **Lines that stay editable.** A `/me` button calls the line by number: edit the line and every button follows. Numbers are never reused, so an old button cannot play the wrong line ([`Lines.lua`](Emobag/Lines.lua)).
 - **Every use counts.** Uses are counted where the game plays emotes, whether they come from the bag, a macro, the chat box or another addon ([`Quality.lua`](Emobag/Quality.lua)).
