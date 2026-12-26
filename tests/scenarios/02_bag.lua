@@ -150,7 +150,8 @@ if T.LOCALE == "frFR" then
     check(tip[1] == "/poulet" and tip[3] == "Poulet\t/chicken", "with the English command, the best known one: " .. tip[3])
 end
 tip = T.hover(T.slot("AGREE"))
-check(tip[1] == "/agree" and tip[2] == L.TYPE_EMOTE .. "\t" and tip[4] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
+check(tip[1] == "/agree" and tip[2] == L.TYPE_EMOTE .. "\t" and tip[3] == ns.SentenceOf(ns.byToken.AGREE) and tip[4] == L.PROGRESS:format(0, 1, "|cffffffffCommon|r"),
+    "an emote without its own text has no effect to show")
 tip = T.hover(T.slot("me:1"))
 check(tip[2] == L.TYPE_LINE and tip[3]:find("{" .. L.WORD_TARGET .. "}", 1, true) and tip[4]:find("Emobag", 1, true),
     "a line shows its words in the client's language, and who made it")
