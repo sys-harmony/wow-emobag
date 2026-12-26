@@ -7,7 +7,7 @@ local L = ns.L
 ------------------------------------------------------------------------
 -- An item of the bag has a key: an emote's token ("CHICKEN") or "me:<id>" for a /me line.
 -- Line ids are never reused: a button left on a bar can never play another line.
-local SCHEMA = 1
+local SCHEMA = 2
 local DEFAULTS = {
     showMinimap = true, minimapAngle = 180,
     sound = true, announce = true, closeOnUse = false,
@@ -17,7 +17,17 @@ local DEFAULTS = {
     nextLine = 1,
 }
 -- [n] upgrades data from schema n to n + 1. Never edit a published one: add the next.
-local MIGRATIONS = {}
+local MIGRATIONS = {
+    function(db)   -- 1: /rude and /rasp become one item
+        local uses, favorites = db.uses or {}, db.favorites or {}
+        if uses.RUDE then uses.RASP, uses.RUDE = (uses.RASP or 0) + uses.RUDE, nil end
+        local taken
+        for _, key in pairs(favorites) do taken = taken or key == "RASP" end
+        for slot, key in pairs(favorites) do
+            if key == "RUDE" then favorites[slot] = not taken and "RASP" or nil end
+        end
+    end,
+}
 
 local function copyDefaults(src, dst)
     for k, v in pairs(src) do

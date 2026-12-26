@@ -128,6 +128,6 @@ E.INCOMING  = { "Ils arrivent !", "Annonce le pull que vous venez de provoquer."
 E.FLEE      = { "Fuite", "Augmente votre vitesse. Laisse le tank derrière." }
 E.HEALME    = { "Soignez-moi", "Le soigneur a vu. Le soigneur fait son choix." }
 E.OOM       = { "Plus de mana", "Partage le problème du soigneur avec tout le groupe." }
-E.RUDE      = { "Geste grossier", "Compris dans toutes les langues, même par l'autre faction." }
+E.RASP      = { "Geste grossier", "Compris dans toutes les langues, même par l'autre faction." }
 E.TAUNT     = { "Provocation", "Attire tous les monstres sauf le bon." }
 E.SURRENDER = { "Drapeau blanc", "Met fin au combat. Le boss n'a peut-être pas été prévenu." }

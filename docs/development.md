@@ -55,6 +55,8 @@ One entry in `Emotes.lua`: token, category, icon, and optionally a joke binding 
 { "CHICKEN", "SILLY", "Spell_Magic_PolymorphChicken", "SHAME" },
 ```
 
+Two emotes with the same gesture and the same words make one item: add the pair to `TWINS`, and a migration for the uses already saved.
+
 Icons are the game's own (`Interface\Icons\...`). A missing one shows as a green square: scroll through the whole bag after a change.
 
 To give it an item text, add a line to **every** file of `Locales/`: its name, then its effect.

@@ -7,7 +7,7 @@ fire("ADDON_LOADED", "SomethingElse")
 check(EmobagDB == nil, "waits for its own data")
 fire("ADDON_LOADED", "Emobag")
 fire("PLAYER_LOGIN")
-check(EmobagDB.schema == 1 and EmobagDB.sound == true and EmobagDB.closeOnUse == false, "default settings")
+check(EmobagDB.schema == 2 and EmobagDB.sound == true and EmobagDB.closeOnUse == false, "default settings")
 check(#EmobagDB.lines == 2 and EmobagDB.nextLine == 3, "two starter lines")
 check(EmobagDB.lines[1].text:find("{target}", 1, true) and EmobagDB.lines[1].text:find("{place}", 1, true)
     and EmobagDB.lines[2].text:find("{weapon}", 1, true), "starter lines are saved with English words")
@@ -44,6 +44,9 @@ if T.LOCALE == "deDE" then
     check(ns.byToken.CONFUSED.command == "/confused" and ns.byToken.PUZZLE.command == "/verwirrt" and ns.byToken.PAT.command == "/pat",
         "a shared command goes to the emote it plays, capitals or not")
 end
+local rasp = ns.byToken.RASP
+check(rasp.command == "/rasp" and ns.byToken.RUDE == rasp and ns.ItemByCommand("/rude") == rasp and rasp.search:find("/rude", 1, true),
+    "/rude and /rasp are one item, the one with a voice")
 check(ns.ItemByCommand("/burp") == burp and ns.ItemByCommand("/BURP") == burp, "every command still leads to its emote")
 
 T.section("the next logins")
@@ -53,6 +56,12 @@ EmobagDB = { schema = 1, sound = "yes", uses = { WAVE = 3 }, favorites = { [2] =
 ns.LoadData()
 check(#EmobagDB.lines == 0 and EmobagDB.uses.WAVE == 3 and EmobagDB.favorites[2] == "WAVE", "a player who threw the starter lines away does not get them back")
 check(EmobagDB.sound == true and EmobagDB.announce == true, "a broken or missing setting gets its default")
+EmobagDB = { schema = 1, uses = { RUDE = 9, RASP = 2 }, favorites = { [3] = "RUDE" } }
+ns.LoadData()
+check(EmobagDB.schema == 2 and EmobagDB.uses.RASP == 11 and EmobagDB.uses.RUDE == nil and EmobagDB.favorites[3] == "RASP", "/rude hands its uses and its favorite slot to /rasp")
+EmobagDB = { schema = 1, favorites = { "RASP", "WAVE", "RUDE" } }
+ns.LoadData()
+check(EmobagDB.favorites[1] == "RASP" and EmobagDB.favorites[2] == "WAVE" and EmobagDB.favorites[3] == nil, "which never takes two favorite slots")
 EmobagDB = mine
 ns.LoadData()
 check(ns.db == mine and #mine.lines == 2, "nothing is added twice")
