@@ -9,7 +9,7 @@ local L = ns.L
 -- Line ids are never reused: a button left on a bar can never play another line.
 local SCHEMA = 1
 local DEFAULTS = {
-    showMinimap = true, minimapAngle = 205,
+    showMinimap = true, minimapAngle = 180,
     sound = true, announce = true, closeOnUse = false,
     uses = {},        -- [key] = times played
     favorites = {},   -- [slot 1-8] = key
