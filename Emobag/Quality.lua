@@ -65,10 +65,11 @@ function ns.CountPlay(item)
     ns.RefreshBag()
 end
 
--- Every emote goes through this function: played from the bag, a macro, the chat or another addon.
+-- Every emote goes through this function: played from a macro, the chat, another addon, or the
+-- bag, which counts by itself (ns.Play).
 function ns.WatchEmotes()
     local function onEmote(token)
-        if ns.IsSecret(token) or type(token) ~= "string" then return end
+        if ns.playing or ns.IsSecret(token) or type(token) ~= "string" then return end
         local item = ns.byToken[token:upper()]
         if item then ns.CountPlay(item) end
     end

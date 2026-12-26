@@ -61,6 +61,7 @@ L.MADE             = "%s est dans ton sac. Fais-le glisser vers une barre d'acti
 L.MACROS_FULL      = "Plus de place pour une nouvelle macro. Supprimes-en une avec /macro, puis réessaie."
 L.CHAT_LOCKED      = "Le jeu bloque le chat pendant ce combat. Réessaie après."
 L.LINE_GONE        = "Ce /me n'est plus dans ton sac."
+L.EMOTE_REFUSED    = "Le jeu refuse cette emote pour l'instant : %s."
 
 L.MINIMAP_LEFT     = "Clic gauche : ouvrir le sac"
 L.MINIMAP_RIGHT    = "Clic droit : options"

@@ -61,6 +61,7 @@ L.MADE             = "%s 已放入背包。把它拖到快捷列上吧。"
 L.MACROS_FULL      = "巨集已滿。請用 /macro 刪除一個再試。"
 L.CHAT_LOCKED      = "這場戰鬥中遊戲會鎖定聊天。請在戰鬥後再試。"
 L.LINE_GONE        = "這句 /me 已不在你的背包裡。"
+L.EMOTE_REFUSED    = "遊戲目前不允許這個表情：%s"
 
 L.MINIMAP_LEFT     = "左鍵：打開背包"
 L.MINIMAP_RIGHT    = "右鍵：選項"

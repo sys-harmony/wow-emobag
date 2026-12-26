@@ -18,6 +18,7 @@ local S = {
     macros = { account = {}, character = {} },   -- { name =, icon =, body = }, kept sorted by name
     cursor = nil,                                -- the macro held, one of the above
     cursorX = 0, cursorY = 0,
+    refused = nil,                               -- token of an emote the game refuses
 }
 local seen = { emotes = {}, said = {}, chat = {}, errors = {}, sounds = {}, tooltip = {}, menu = {}, popups = {}, settings = {} }
 
@@ -281,7 +282,10 @@ end
 
 -- Chat
 C_ChatInfo = {
-    PerformEmote = function(token) table.insert(seen.emotes, token) end,
+    PerformEmote = function(token)   -- returns true when refused, as the game's own chat box expects
+        if token == S.refused then return true end
+        table.insert(seen.emotes, token)
+    end,
     InChatMessagingLockdown = function() return S.chatLocked end,
     SendChatMessage = function(text, kind)
         assert(not S.chatLocked, "chat sent during a lockdown")

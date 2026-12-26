@@ -61,6 +61,7 @@ L.MADE             = "%s: 가방에 넣었습니다. 행동 단축바로 끌어�
 L.MACROS_FULL      = "매크로를 더 만들 수 없습니다. /매크로에서 하나를 지우고 다시 시도하세요."
 L.CHAT_LOCKED      = "이 전투 중에는 대화가 제한됩니다. 끝난 뒤 다시 시도하세요."
 L.LINE_GONE        = "이 /me는 더 이상 가방에 없습니다."
+L.EMOTE_REFUSED    = "지금은 게임에서 이 감정 표현을 쓸 수 없습니다: %s"
 
 L.MINIMAP_LEFT     = "왼쪽 클릭: 가방 열기"
 L.MINIMAP_RIGHT    = "오른쪽 클릭: 설정"

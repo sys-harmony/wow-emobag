@@ -62,6 +62,7 @@ L.MADE             = "%s is in your bag. Drag it to an action bar."
 L.MACROS_FULL      = "No room for a new macro. Delete one with /macro, then try again."
 L.CHAT_LOCKED      = "The game locks chat during this fight. Try again after it."
 L.LINE_GONE        = "This /me is no longer in your bag."
+L.EMOTE_REFUSED    = "The game will not play this emote right now: %s."
 
 L.MINIMAP_LEFT     = "Left-click: open the bag"
 L.MINIMAP_RIGHT    = "Right-click: options"

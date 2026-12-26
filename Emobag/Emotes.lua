@@ -1,5 +1,6 @@
 -- Emobag - Emotes: what the bag knows about each emote, and the list built from the client
 local ADDON, ns = ...
+local L = ns.L
 
 ------------------------------------------------------------------------
 -- { token, category, icon [, binding joke] }, in the order of the bag. The first emotes
@@ -204,12 +205,16 @@ end
 ------------------------------------------------------------------------
 -- Playing an item
 ------------------------------------------------------------------------
+-- PerformEmote returns true when the game refuses the emote. The hook in Quality.lua cannot
+-- see it, so the bag counts its own plays.
 function ns.Play(item)
     if item.line then
         ns.Say(item.line.text, item.key)
-    elseif C_ChatInfo and C_ChatInfo.PerformEmote then
-        C_ChatInfo.PerformEmote(item.token)
-    elseif DoEmote then
-        DoEmote(item.token)
+        return
     end
+    local perform = C_ChatInfo and C_ChatInfo.PerformEmote or DoEmote
+    ns.playing = true
+    local refused = perform(item.token)
+    ns.playing = false
+    if refused then ns.Print(L.EMOTE_REFUSED:format(item.name)) else ns.CountPlay(item) end
 end

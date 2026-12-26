@@ -61,6 +61,7 @@ L.MADE             = "%s está en tu bolsa. Arrástralo a una barra de acción."
 L.MACROS_FULL      = "No queda sitio para otra macro. Borra una con /macro y vuelve a intentarlo."
 L.CHAT_LOCKED      = "El juego bloquea el chat durante este combate. Inténtalo cuando acabe."
 L.LINE_GONE        = "Este /me ya no está en tu bolsa."
+L.EMOTE_REFUSED    = "El juego no permite este gesto ahora mismo: %s."
 
 L.MINIMAP_LEFT     = "Clic izquierdo: abrir la bolsa"
 L.MINIMAP_RIGHT    = "Clic derecho: opciones"

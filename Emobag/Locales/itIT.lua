@@ -61,6 +61,7 @@ L.MADE             = "%s è nella tua borsa. Trascinalo su una barra delle azion
 L.MACROS_FULL      = "Non c'è posto per una nuova macro. Eliminane una con /macro, poi riprova."
 L.CHAT_LOCKED      = "Il gioco blocca la chat durante questo combattimento. Riprova dopo."
 L.LINE_GONE        = "Questo /me non è più nella tua borsa."
+L.EMOTE_REFUSED    = "Il gioco non permette questa emote in questo momento: %s."
 
 L.MINIMAP_LEFT     = "Clic sinistro: apri la borsa"
 L.MINIMAP_RIGHT    = "Clic destro: opzioni"

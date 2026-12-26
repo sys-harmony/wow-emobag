@@ -61,6 +61,7 @@ L.MADE             = "%s liegt in deiner Tasche. Zieh es auf eine Aktionsleiste.
 L.MACROS_FULL      = "Kein Platz für ein neues Makro. Lösche eines mit /macro und versuch es noch einmal."
 L.CHAT_LOCKED      = "Das Spiel sperrt den Chat während dieses Kampfes. Versuch es danach noch einmal."
 L.LINE_GONE        = "Dieses /me ist nicht mehr in deiner Tasche."
+L.EMOTE_REFUSED    = "Das Spiel lässt dieses Emote gerade nicht zu: %s."
 
 L.MINIMAP_LEFT     = "Linksklick: Tasche öffnen"
 L.MINIMAP_RIGHT    = "Rechtsklick: Optionen"

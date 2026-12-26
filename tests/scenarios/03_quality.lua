@@ -22,6 +22,15 @@ C_ChatInfo.PerformEmote(T.SECRET)
 C_ChatInfo.PerformEmote("NOSUCHTHING")
 check(true, "a secret or unknown emote is left alone")
 
+S.refused = "CHICKEN"
+S.now = S.now + 2
+click(slot)
+check(ns.db.uses.CHICKEN == 3 and T.last(seen.chat):find(ns.E.CHICKEN[1], 1, true), "refused by the game, it does not count: " .. tostring(T.last(seen.chat)))
+S.refused, seen.chat[1] = nil, nil
+S.now = S.now + 2
+T.typed("/chicken")
+check(ns.db.uses.CHICKEN == 4, "and the next one counts again")
+
 T.section("quality")
 local STEPS = { { 1, "Common" }, { 10, "Uncommon" }, { 50, "Rare" }, { 200, "Epic" }, { 1000, "Legendary" } }
 for i, step in ipairs(STEPS) do
