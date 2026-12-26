@@ -169,11 +169,6 @@ ns.emotes, ns.emotesByName, ns.byToken = {}, {}, byToken
 -- Any command of the emote, in small or capital letters: "/dance", "/DANSER"...
 function ns.ItemByCommand(command) return byToken[owner[ns.Fold(command)]] end
 
--- "/chicken" -> "Chicken". Only plain letters: Lua cannot capitalize the others.
-local function NameFromCommand(command)
-    return (command:gsub("^/", ""):gsub("^%l", string.upper))
-end
-
 -- token -> its commands. When two emotes share a command, the game plays the last one.
 local function ClientCommands()
     local commands, order = {}, {}
@@ -199,19 +194,21 @@ local function ClientCommands()
 end
 
 -- The command to show and to put in macros: one that plays this emote and no other, in the
--- client's language if there is one. Returns the English one too when it is not that one.
+-- client's language if there is one. Returns the best known English one too when it is not that one.
 local function MainCommand(token, known)
-    local own, english
+    local own, english, best
     for _, command in ipairs(known) do
         if owner[ns.Fold(command)] == token then
-            if ENGLISH[command:sub(2):lower()] then
+            local word = command:sub(2):lower()
+            if word == token:lower() then best = command end
+            if ENGLISH[word] then
                 english = english or command
             else
                 own = own or command
             end
         end
     end
-    return own or english or known[1], own and english
+    return own or english or known[1], own and (best or english)
 end
 
 function ns.BuildEmotes()
@@ -225,7 +222,7 @@ function ns.BuildEmotes()
         local item = {
             key = token, token = token, category = category, icon = icon, bind = bind,
             command = command, english = english,
-            name = own and own[1] or NameFromCommand(command), use = own and own[2],
+            name = own and own[1] or command, use = own and own[2],
         }
         item.search = ns.Fold(item.name .. "\n" .. table.concat(known, "\n") .. "\n" .. token)
         byToken[token] = item

@@ -80,7 +80,7 @@ bar:ScrollStepInDirection(1)
 check(topRow() == 1, "its arrows move one row")
 T.hover(bag.slots[1])
 T.scrollDown()
-check(seen.tooltip[1] == bag.slots[1].item.name, "the tooltip follows what comes under the mouse")
+check(seen.tooltip[1] == bag.slots[1].item.command, "the tooltip follows what comes under the mouse")
 T.run(bag.slots[1], "OnLeave")
 click(bag.tabs[2])
 check(topRow() == nil and bag.slots[1].item.line and not bar:HasScrollableExtent(), "a short tab does not scroll")
@@ -122,13 +122,14 @@ check(bag.SearchBox.text == "" and bag.slots[1]:IsShown(), "so does the icons bu
 
 T.section("tooltips")
 local tip = T.hover(T.slot("CHICKEN"))
-check(tip[1] == ns.E.CHICKEN[1] and tip[2] == L.BIND_SHAME and tip[4] == "Use: " .. ns.E.CHICKEN[2], "the chicken reads like an item")
+check(tip[1] == ns.byToken.CHICKEN.command and tip[1]:sub(1, 1) == "/", "its title is what to type: " .. tip[1])
+check(tip[3]:find(ns.E.CHICKEN[1], 1, true) == 1 and tip[2] == L.BIND_SHAME and tip[4] == "Use: " .. ns.E.CHICKEN[2], "the chicken reads like an item")
 check(tip[5] == L.PROGRESS:format(0, 1, "|cffffffffCommon|r"), "what the next quality takes: " .. tip[5])
 if T.LOCALE == "frFR" then
-    check(tip[3] == L.TYPE_EMOTE .. "\t/poulet  |cff999999/flap|r", "the English command stands beside the French one: " .. tip[3])
+    check(tip[1] == "/poulet" and tip[3] == "Poulet\t/chicken", "with the English command, the best known one: " .. tip[3])
 end
 tip = T.hover(T.slot("AGREE"))
-check(tip[1] == "Agree" and tip[3] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
+check(tip[1] == "/agree" and tip[2] == L.TYPE_EMOTE .. "\t" and tip[3] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
 tip = T.hover(T.slot("me:1"))
 check(tip[2] == L.TYPE_LINE and tip[3]:find("{" .. L.WORD_TARGET .. "}", 1, true) and tip[4]:find("Emobag", 1, true),
     "a line shows its words in the client's language, and who made it")

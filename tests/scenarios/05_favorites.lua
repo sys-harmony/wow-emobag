@@ -51,7 +51,7 @@ check(#seen.emotes == n + 2, "neither does a click on it")
 
 T.section("the right-click menu")
 click(T.slot("ROAR"), "RightButton")
-check(seen.menu.title == ns.E.ROAR[1] and #seen.menu == 2, "play and favorite")
+check(seen.menu.title == ns.byToken.ROAR.command and #seen.menu == 2, "play and favorite")
 T.choose(L.MENU_FAVORITE)
 check(favorites[3] == "ROAR", "goes to the first free slot")
 click(slots[3], "RightButton")

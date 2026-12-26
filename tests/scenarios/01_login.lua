@@ -15,7 +15,7 @@ check(EmobagDB.lines[1].text:find("{target}", 1, true) and EmobagDB.lines[1].tex
 T.section("the emotes of the client")
 check(#ns.emotes > 240, #ns.emotes .. " emotes")
 check(ns.byToken.TWIDDLE == nil, "an emote the client lacks is left out")
-check(ns.byToken.NEWDANCE and ns.byToken.NEWDANCE.name == "Newdance", "an emote newer than the addon is there")
+check(ns.byToken.NEWDANCE and ns.byToken.NEWDANCE.name == "/newdance", "an emote newer than the addon is there")
 check(ns.byToken.UNUSED == nil, "the unused slot is left out")
 check(ns.byToken.FORTHEALLIANCE and not ns.byToken.FORTHEHORDE, "only the battle cry of the player's faction")
 local texts = 0
