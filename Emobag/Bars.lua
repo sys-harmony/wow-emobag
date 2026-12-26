@@ -76,9 +76,24 @@ function ns.EndDrag()
     C_Timer.After(0, function() fresh = nil end)
 end
 
+local late = {}   -- [key] = true: lines changed in combat, their macros are updated after it
+
 -- After a line changed: same button, new name and icon.
 function ns.UpdateMacro(item)
-    if InCombatLockdown() then return end
+    if InCombatLockdown() then
+        late[item.key] = true
+        return
+    end
     local index = FindMacro(item)
     if index then EditMacro(index, ns.CutWords(item.name, NAME_BYTES), item.icon) end
 end
+
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+frame:SetScript("OnEvent", function()
+    for key in pairs(late) do
+        late[key] = nil
+        local item = ns.ItemByKey(key)
+        if item then ns.UpdateMacro(item) end
+    end
+end)

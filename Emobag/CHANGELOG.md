@@ -4,6 +4,7 @@
 
 - **A scroll bar.** The bag scrolls from top to bottom, with the bar or the mouse wheel: no more pages to turn. The search box is wider.
 - **Refused emotes.** When the game refuses an emote you play from the bag, Emobag says so and no longer counts it.
+- **Editing in combat.** A /me edited during a fight now renames its button once the fight ends.
 
 ## 0.1.0-beta (2026-12-25)
 

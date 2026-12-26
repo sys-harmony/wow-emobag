@@ -70,6 +70,15 @@ check(macro.name == "dances for ..." and macro.body == "/emobag 3", "its button 
 S.now = S.now + 2
 T.typed(macro.body)
 check(T.last(seen.said) == "EMOTE: dances for Bob" and ns.db.uses["me:3"] == 2, "and says the new text")
+S.combat = true
+ns.StartEditing(line)
+shop.Input:SetText("sleeps near " .. word("TARGET"))
+click(shop.Make)
+check(line.text == "sleeps near {target}" and macro.name == "dances for ...", "edited in combat, the button waits")
+S.combat = false
+T.fire("PLAYER_REGEN_ENABLED")
+check(macro.name == "sleeps near ...", "and is renamed after it: " .. macro.name)
+ns.EditLine(line, "dances for {target}", line.icon)
 ns.StartEditing(line)
 T.run(shop.Input, "OnEscapePressed")
 check(shop.Input.text == "" and shop.Make.text == L.CRAFT_MAKE and line.text == "dances for {target}", "Escape gives up")
