@@ -65,7 +65,7 @@ Leave a comment here or open an issue on [GitHub](https://github.com/sys-harmony
 
 **Toutes les emotes de World of Warcraft: Forever dans un sac. Glisse-les sur tes barres d'action, fabrique tes propres _/me_, et monte le poulet jusqu'à légendaire.**
 
-Tu connais `/danse` et `/poulet`. Le jeu en a plus de 250 autres, et personne ne s'en souvient. Emobag donne à chacune une icône, une place et un effet d'objet parfaitement inutile.
+Tu connais `/danser` et `/poulet`. Le jeu en a plus de 250 autres, et personne ne s'en souvient. Emobag donne à chacune une icône, une place et un effet d'objet parfaitement inutile.
 
 ## ✦ Fonctions
 
