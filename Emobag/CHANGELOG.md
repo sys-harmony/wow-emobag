@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-beta (2026-12-26)
 
 - **Emotes by name.** Two buttons beside the search box switch between the icons and the names: `/bow`, `/bye`, `/wave`... in alphabetical order. The bag remembers your choice, and a search always answers with names.
 - **What an emote writes.** The tooltip shows the sentence the game will write in your chat, with the name of your target if you have one. Emotes without an item text of their own no longer repeat the same filler line.
