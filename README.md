@@ -20,6 +20,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](htt
 ## Highlights
 
 - **The client's own emotes.** The list is read from the game at login, with each command in the player's language, and an emote added by a patch shows up without an update. The addon only adds a category, an icon and, for 45 of them, an item text ([`Emotes.lua`](Emobag/Emotes.lua)).
+- **What it will write.** Addons cannot read the sentence the game writes for an emote. They are taken from the game's files by [`sentences.py`](tools/sentences.py), so the tooltip can show it before the click ([`Sentences/`](Emobag/Sentences)).
 - **Drag and drop through macros.** Emotes have no place on an action bar of their own: the addon writes a macro when a drag starts, reuses any macro that already does the same, and deletes the new one if it never leaves the bag ([`Bars.lua`](Emobag/Bars.lua)). An emote's macro is its plain command, so it works without the addon.
 - **Lines that stay editable.** A `/me` button calls the line by number: edit the line and every button follows. Numbers are never reused, so an old button cannot play the wrong line ([`Lines.lua`](Emobag/Lines.lua)).
 - **Every use counts.** Uses are counted where the game plays emotes, whether they come from the bag, a macro, the chat box or another addon ([`Quality.lua`](Emobag/Quality.lua)).
@@ -32,7 +33,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](htt
 |---|---|
 | [`Emobag/`](Emobag) | The addon, exactly as players get it |
 | [`tests/`](tests) | Tests on Lua 5.1: a fake WoW client (`harness.lua`), the scenarios it plays (`scenarios/`) and their runner (`run.lua`) |
-| [`tools/`](tools) | `check.py`: validation of the emotes and translations |
+| [`tools/`](tools) | `check.py`: validation of the emotes and translations; `sentences.py`: the sentences the game writes, from its files |
 | [`docs/`](docs) | [Development guide](docs/development.md) (adding an emote, translating, releasing), the CurseForge and Wago page text, images |
 | [`.github/workflows/`](.github/workflows) | Lint and tests on every push; release on every tag |
 | `.luacheckrc`, `.pkgmeta` | Lint rules, and packaging rules for the BigWigs packager |
@@ -53,4 +54,4 @@ Open an [issue](../../issues/new/choose): a bug form, and one for item texts. Be
 
 ## License
 
-[MIT](LICENSE) © sys-harmony. World of Warcraft belongs to Blizzard Entertainment; this fan project is not affiliated with or endorsed by Blizzard. The emoji in the images come from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (SIL Open Font License).
+[MIT](LICENSE) © sys-harmony. World of Warcraft and the sentences in `Emobag/Sentences/` belong to Blizzard Entertainment; this fan project is not affiliated with or endorsed by Blizzard. The emoji in the images come from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (SIL Open Font License).

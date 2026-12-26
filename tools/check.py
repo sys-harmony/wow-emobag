@@ -102,6 +102,24 @@ for locale in LOCALES:
         if len(use) > 90:
             warnings.append(f"{locale}: long text for {token} ({len(use)} characters)")
 
+# --- What the game writes (made by tools/sentences.py) -----------------------
+written = {}
+for path in sorted((ROOT / "Sentences").glob("*.lua")):
+    text = path.read_text(encoding="utf-8")
+    found = {token: pair for token, *pair in
+             re.findall(r"^    ([A-Z]+) = \{ " + STRING + ", " + STRING + r" \},$", text, re.M)}
+    if len(found) != len(re.findall(r"^    \S", text, re.M)):
+        errors.append(f"{path.name}: line(s) this script cannot read")
+    for token, (alone, with_target) in found.items():
+        if "%" in alone or with_target.count("%") > 1 or "%" in with_target.replace("%s", ""):
+            errors.append(f"{path.name}: {token}: unexpected %")
+    written[path.name] = set(found)
+    if f"Sentences\\{path.name}" not in read("Emobag.toc"):
+        errors.append(f"{path.name} is not in Emobag.toc")
+for name, found in written.items():
+    for token in sorted(found ^ written["enUS.lua"]):
+        errors.append(f"{name}: {token} is not in every language")
+
 # --- Texts used by the code -------------------------------------------------
 code = "\n".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.lua")))
 tooltips = {key for key in english if key.endswith("_TT")} if re.search(r"""\.\. "_TT"\]""", code) else set()

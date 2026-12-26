@@ -32,6 +32,16 @@ Locales\ruRU.lua
 Locales\koKR.lua
 Locales\zhTW.lua
 
+Sentences\enUS.lua
+Sentences\frFR.lua
+Sentences\deDE.lua
+Sentences\esES.lua
+Sentences\esMX.lua
+Sentences\ptBR.lua
+Sentences\ruRU.lua
+Sentences\koKR.lua
+Sentences\zhTW.lua
+
 Core.lua
 Emotes.lua
 Quality.lua

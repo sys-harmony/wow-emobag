@@ -18,6 +18,7 @@ Everything below lives in `Emobag/`, the addon folder.
 | File | Role |
 |---|---|
 | `Locales/*.lua` | The texts, one language per file. `enUS.lua` is the fallback for every other one |
+| `Sentences/*.lua` | What the game writes in the chat for each emote, one language per file. Made by `tools/sentences.py`, never edited by hand |
 | `Core.lua` | Saved variables and migrations, small helpers, `/emobag` commands, startup |
 | `Emotes.lua` | The list of emotes (category, icon, joke binding) and its match with the client's own list |
 | `Quality.lua` | Counting uses, and the quality they give |
@@ -70,6 +71,8 @@ Rules for these texts:
 - They read like a real item of the game in that language: "sec.", "yd range", "Requires Mining (1)". Write the joke again rather than translating it.
 - One or two short sentences, 90 characters at most.
 - They laugh at the emote or at the player using it, never at a class of real people.
+
+After a game update, take its sentences again with the build number shown on the login screen: `python3 tools/sentences.py 1.60.1.71619`. An emote without a sentence only loses that line of its tooltip.
 
 ## Translating
 

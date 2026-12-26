@@ -78,6 +78,8 @@ local function ShowTooltip(slot)
     else
         if item.bind then GameTooltip:AddLine(L["BIND_" .. item.bind], 1, 1, 1) end
         GameTooltip:AddDoubleLine(item.use and item.name or L.TYPE_EMOTE, item.english or "", 1, 1, 1, .6, .6, .6)
+        local sentence = ns.SentenceOf(item)
+        if sentence then GameTooltip:AddLine(sentence, 1, .5, .25, true) end   -- the chat's color for emotes
         GameTooltip:AddLine(onUse .. " " .. (item.use or L.USE_DEFAULT), 0, 1, 0, true)
     end
     if nextQuality then

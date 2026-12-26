@@ -48,7 +48,7 @@ S.now = S.now + 2
 click(slot)
 check(T.last(seen.sounds) == "UI_LEGENDARY_LOOT_TOAST" and ns.db.uses.CHICKEN == 1000, "legendary, with its fanfare")
 local tip = T.hover(slot)
-check(tip[5] == L.PROGRESS_MAX:format(1000), "nothing above legendary")
+check(tip[6] == L.PROGRESS_MAX:format(1000), "nothing above legendary")
 ns.db.uses.DANCE, ns.db.announce, ns.db.sound = 9, false, false
 local lines, sounds = #seen.chat, #seen.sounds
 S.now = S.now + 2

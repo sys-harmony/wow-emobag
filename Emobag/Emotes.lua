@@ -240,6 +240,28 @@ function ns.BuildEmotes()
 end
 
 ------------------------------------------------------------------------
+-- What the game will write in the player's chat
+------------------------------------------------------------------------
+-- nil when nobody else is targeted.
+local function TargetName()
+    local name = UnitName("target")
+    if ns.IsSecret(name) then return ns.WordLabel("target") end
+    if name and name ~= UnitName("player") then return name end
+end
+
+-- nil when the game writes nothing, or when Sentences/ does not know the emote.
+function ns.SentenceOf(item)
+    local known = ns.sentences and ns.sentences[item.token]
+    if not known then return end
+    local alone, with = known[1], known[2]
+    local target = TargetName()
+    if with ~= "" and (target or alone == "") then
+        return (with:gsub("%%s", function() return target or ns.WordLabel("target") end))
+    end
+    return alone ~= "" and alone or nil
+end
+
+------------------------------------------------------------------------
 -- Playing an item
 ------------------------------------------------------------------------
 -- PerformEmote returns true when the game refuses the emote. The hook in Quality.lua cannot

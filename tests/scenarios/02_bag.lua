@@ -120,16 +120,37 @@ bag.SearchBox:SetText("chick")
 click(bag.views[1])
 check(bag.SearchBox.text == "" and bag.slots[1]:IsShown(), "so does the icons button")
 
+T.section("what the game will write")
+local wave, target = ns.byToken.WAVE, S.target
+S.target = nil
+local alone = ns.SentenceOf(wave)
+check(alone and #alone > 5 and T.hover(T.slot("WAVE"))[3] == alone, "without a target: " .. tostring(alone))
+if T.LOCALE == "frFR" then check(alone == "Vous faites un signe de la main.", "in the client's language") end
+check(ns.SentenceOf(ns.byToken.PROMISE):find("{" .. L.WORD_TARGET .. "}", 1, true), "an emote that needs a target says so")
+S.target = "Bob%1"
+local at = ns.SentenceOf(wave)
+check(at ~= alone and at:find("Bob%1", 1, true) and T.hover(T.slot("WAVE"))[3] == at, "with a target: " .. at)
+check(ns.SentenceOf(ns.byToken.OOM) == ns.sentences.OOM[1], "the same for an emote that takes none")
+S.target = S.player
+check(ns.SentenceOf(wave) == alone, "the player is not a target")
+S.target = T.SECRET
+check(ns.SentenceOf(wave):find("{" .. L.WORD_TARGET .. "}", 1, true), "a secret name is never read")
+S.target = target
+check(ns.SentenceOf(ns.byToken.SIT) == nil and ns.SentenceOf(ns.byToken.NEWDANCE) == nil, "nothing for an emote without words, or one newer than the addon")
+local silent = 0
+for _, item in ipairs(ns.emotes) do if not ns.SentenceOf(item) then silent = silent + 1 end end
+check(silent < 15, silent .. " emotes without a sentence")
+
 T.section("tooltips")
 local tip = T.hover(T.slot("CHICKEN"))
 check(tip[1] == ns.byToken.CHICKEN.command and tip[1]:sub(1, 1) == "/", "its title is what to type: " .. tip[1])
-check(tip[3]:find(ns.E.CHICKEN[1], 1, true) == 1 and tip[2] == L.BIND_SHAME and tip[4] == "Use: " .. ns.E.CHICKEN[2], "the chicken reads like an item")
-check(tip[5] == L.PROGRESS:format(0, 1, "|cffffffffCommon|r"), "what the next quality takes: " .. tip[5])
+check(tip[3]:find(ns.E.CHICKEN[1], 1, true) == 1 and tip[2] == L.BIND_SHAME and tip[5] == "Use: " .. ns.E.CHICKEN[2], "the chicken reads like an item")
+check(tip[6] == L.PROGRESS:format(0, 1, "|cffffffffCommon|r"), "what the next quality takes: " .. tip[6])
 if T.LOCALE == "frFR" then
     check(tip[1] == "/poulet" and tip[3] == "Poulet\t/chicken", "with the English command, the best known one: " .. tip[3])
 end
 tip = T.hover(T.slot("AGREE"))
-check(tip[1] == "/agree" and tip[2] == L.TYPE_EMOTE .. "\t" and tip[3] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
+check(tip[1] == "/agree" and tip[2] == L.TYPE_EMOTE .. "\t" and tip[4] == "Use: " .. L.USE_DEFAULT, "an emote without its own text shows its command")
 tip = T.hover(T.slot("me:1"))
 check(tip[2] == L.TYPE_LINE and tip[3]:find("{" .. L.WORD_TARGET .. "}", 1, true) and tip[4]:find("Emobag", 1, true),
     "a line shows its words in the client's language, and who made it")
