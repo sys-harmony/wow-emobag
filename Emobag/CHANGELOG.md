@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A scroll bar.** The bag scrolls from top to bottom, with the bar or the mouse wheel: no more pages to turn. The search box is wider.
+
 ## 0.1.0-beta (2026-12-25)
 
 First public version.

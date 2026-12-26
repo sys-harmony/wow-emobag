@@ -14,7 +14,6 @@ L.CAT_DRAMA        = "Drama"
 L.CAT_SILLY        = "Silly"
 L.CAT_WAR          = "To battle"
 L.SEARCH_RESULTS   = "Search"
-L.PAGE             = "%d / %d"
 L.EMPTY_MINE       = "Nothing here yet. Write a /me below, then craft it."
 L.EMPTY_SEARCH     = "No emote matches."
 

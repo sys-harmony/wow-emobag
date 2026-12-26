@@ -100,7 +100,7 @@ local function Only(kinds, name, fn)
         return fn(self, ...)
     end
 end
-local FRAMES = "Frame Button CheckButton EditBox"
+local FRAMES = "Frame Button CheckButton EditBox EventFrame"
 for _, name in ipairs({ "SetToplevel", "SetClampedToScreen", "EnableMouse", "SetMovable", "EnableMouseWheel",
                         "RegisterForDrag", "StartMoving", "StopMovingOrSizing" }) do
     Only(FRAMES, name, function() end)
@@ -163,14 +163,33 @@ local Portrait = {}
 function Portrait:SetTitle(text) self.title = text end
 function Portrait:SetPortraitToAsset(file) self.portrait = file end
 
+-- MinimalScrollBar: what the addon uses of the game's ScrollBarMixin
+local ScrollBar = { visibleExtent = 0, pan = .1, percentage = 0 }
+local function Saturate(v) return math.max(0, math.min(v, 1)) end
+function ScrollBar:RegisterCallback(event, fn, owner)
+    assert(event == "OnScroll" and owner, "unknown scroll bar event " .. tostring(event))
+    self.onScroll, self.owner = fn, owner
+end
+function ScrollBar:SetVisibleExtentPercentage(v) self.visibleExtent = Saturate(v) end
+function ScrollBar:SetPanExtentPercentage(v) self.pan = Saturate(v) end
+function ScrollBar:HasScrollableExtent() return self.visibleExtent > 0 and self.visibleExtent < 1 end
+function ScrollBar:GetScrollPercentage() return self.percentage end
+function ScrollBar:SetScrollPercentage(v)
+    self.percentage = Saturate(v)
+    self.onScroll(self.owner, self.percentage)
+end
+function ScrollBar:ScrollStepInDirection(direction) self:SetScrollPercentage(self.percentage + direction * self.pan) end
+function ScrollBar:OnMouseWheel(delta) self:SetScrollPercentage(self.percentage - delta * Saturate(self.pan * 2)) end
+
 local TEMPLATES = { PortraitFrameTemplate = "Frame", BackdropTemplate = "Frame", SearchBoxTemplate = "EditBox",
-                    InputBoxInstructionsTemplate = "EditBox", UIPanelButtonTemplate = "Button" }
+                    InputBoxInstructionsTemplate = "EditBox", UIPanelButtonTemplate = "Button", MinimalScrollBar = "EventFrame" }
 function CreateFrame(kind, name, parent, template)
     assert(FRAMES:find(kind, 1, true), "unknown frame type " .. tostring(kind))
     assert(not template or TEMPLATES[template] == kind, "wrong template " .. tostring(template))
     local f = New(kind, parent or false)
     f.template, f.name = template, name
     if template == "PortraitFrameTemplate" then for k, v in pairs(Portrait) do f[k] = v end end
+    if template == "MinimalScrollBar" then for k, v in pairs(ScrollBar) do f[k] = v end; f.width = 8 end
     if template == "InputBoxInstructionsTemplate" then f.Instructions = New("FontString", f); f.Instructions.font = "GameFontHighlightSmall" end
     if name then _G[name] = f end
     return f
@@ -350,6 +369,7 @@ end
 -- Tooltip, menus, popups
 GameTooltip = {
     SetOwner = function(self, owner) self.owner = owner; seen.tooltip = {} end,
+    IsShown = function(self) return self.owner ~= nil end,
     IsOwned = function(self, w) return self.owner == w end,
     Hide = function(self) self.owner = nil end,
     Show = function() end,
@@ -417,14 +437,19 @@ function T.check(condition, what)
     if condition then print("ok   " .. what) else T.failures = T.failures + 1; print("FAIL " .. what) end
 end
 function T.last(list) return list[#list] end
--- The slot of the bag that shows an item, turning the pages to find it.
+-- Turns the wheel one notch down over the bag. Returns whether the grid moved.
+function T.scrollDown()
+    local bag = EmobagFrame
+    local before = bag.slots[1].item
+    run(bag, "OnMouseWheel", -1)
+    return bag.slots[1].item ~= before
+end
+-- The slot of the bag that shows an item, scrolling from the top to find it.
 function T.slot(key)
     local bag = EmobagFrame
-    while bag.Previous.enabled do click(bag.Previous) end
-    while true do
+    bag.ScrollBar:SetScrollPercentage(0)
+    repeat
         for _, slot in ipairs(bag.slots) do if slot.item and slot.item.key == key then return slot end end
-        if not bag.Next.enabled then return nil end
-        click(bag.Next)
-    end
+    until not T.scrollDown()
 end
 return T

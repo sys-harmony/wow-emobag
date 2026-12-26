@@ -145,7 +145,7 @@ end
 function ns.CreateWorkshop(bag)
     shop = {}
     bag.workshop = shop
-    local left, width = ns.BAG_LEFT, ns.BAG_GRID_WIDTH
+    local left, width = ns.BAG_LEFT, ns.BAG_INNER_WIDTH
 
     shop.Icon = CreateFrame("Button", nil, bag)
     shop.Icon:SetSize(32, 32)

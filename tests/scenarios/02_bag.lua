@@ -1,4 +1,4 @@
--- Emobag tests - the window: layout in this language, tabs, pages, search, tooltips.
+-- Emobag tests - the window: layout in this language, tabs, scrolling, search, tooltips.
 local T = ...
 local S, seen, ns, check, click, Rect = T.S, T.seen, T.ns, T.check, T.click, T.Rect
 local L = ns.L
@@ -16,7 +16,7 @@ T.section("layout")
 local shop = bag.workshop
 local parts = {}
 local function part(name, w) parts[#parts + 1] = { name = name, rect = { Rect(w) }, w = w } end
-part("search", bag.SearchBox); part("previous", bag.Previous); part("page", bag.Page); part("next", bag.Next)
+part("search", bag.SearchBox); part("scroll bar", bag.ScrollBar)
 for i, s in ipairs(bag.favorites) do part("favorite " .. i, s) end
 for i, s in ipairs(bag.slots) do part("slot " .. i, s) end
 part("title", bag.Title); part("icon", shop.Icon); part("input", shop.Input); part("preview", shop.Preview)
@@ -46,26 +46,43 @@ for _, key in ipairs({ "EMPTY_MINE", "EMPTY_SEARCH" }) do
     check(T.TextWidth(L[key], 12) < (331 - 40) * 3, key .. " fits in three lines")
 end
 
-T.section("tabs and pages")
+T.section("tabs and scrolling")
 click(bag.tabs[1])
+local bar = bag.ScrollBar
 local count = #ns.emotes + #ns.db.lines
-check(bag.Page.text == L.PAGE:format(1, math.ceil(count / 40)), "all " .. count .. " items over " .. bag.Page.text)
-check(bag.slots[1].item.line and bag.slots[3].item.key == "WAVE", "the player's lines first, then the emotes")
-check(not bag.Previous.enabled and bag.Next.enabled, "no page before the first one")
-local shown = {}
-while true do
-    for _, slot in ipairs(bag.slots) do if slot.item then shown[slot.item.key] = true end end
-    if not bag.Next.enabled then break end
-    T.run(bag, "OnMouseWheel", -1)
+local lastTop = math.ceil(count / 8) - 5
+local function topRow()   -- how many rows are above the first visible one
+    for i, item in ipairs(ns.emotes) do if item == bag.slots[8].item then return (i + #ns.db.lines) / 8 - 1 end end
 end
+check(bag.slots[1].item.line and bag.slots[3].item.key == "WAVE", "the player's lines first, then the emotes")
+check(bar:HasScrollableExtent() and bar:GetScrollPercentage() == 0, "opens at the top")
+local shown, sounds = {}, #seen.sounds
+repeat
+    for _, slot in ipairs(bag.slots) do if slot.item then shown[slot.item.key] = true end end
+until not T.scrollDown()
 local n = 0
 for _ in pairs(shown) do n = n + 1 end
-check(n == count, "every item is on a page")
-T.run(bag, "OnMouseWheel", -1)
-check(not bag.Next.enabled, "the wheel stops at the last page")
+check(n == count, "the wheel reaches all " .. count .. " items")
+check(topRow() == lastTop and bar:GetScrollPercentage() == 1 and #seen.sounds == sounds, "and stops at the bottom, silently")
+bar:SetScrollPercentage(.5)
+check(topRow() == math.floor(lastTop / 2 + .5), "the bar goes straight to the middle, on a whole row")
+bar:SetScrollPercentage(0)
+bar:ScrollStepInDirection(1)
+check(topRow() == 1, "its arrows move one row")
+T.hover(bag.slots[1])
+T.scrollDown()
+check(seen.tooltip[1] == bag.slots[1].item.name, "the tooltip follows what comes under the mouse")
+T.run(bag.slots[1], "OnLeave")
+click(bag.tabs[2])
+check(topRow() == nil and bag.slots[1].item.line and not bar:HasScrollableExtent(), "a short tab does not scroll")
+click(bag.tabs[1])
+T.scrollDown()
 click(bag.tabs[6])
 check(bag.slots[1].item.key == "CHICKEN" and bag.Title.text == L.CAT_SILLY and bag.tabs[6].checked and not bag.tabs[1].checked,
     "the Silly tab starts with the chicken")
+T.scrollDown()
+ns.RefreshBag()
+check(bag.slots[1].item.key ~= "CHICKEN", "a refresh does not lose the place")
 
 T.section("search")
 bag.SearchBox:SetText("chick")

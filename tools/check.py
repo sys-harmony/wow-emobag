@@ -63,7 +63,7 @@ def placeholders(text):
 english, english_own = parse("enUS")
 for locale in LOCALES:
     strings, own = parse(locale) if locale != "enUS" else (english, english_own)
-    missing = set(english) - set(strings) - {"ADDON_NAME", "PAGE"}
+    missing = set(english) - set(strings) - {"ADDON_NAME"}
     for key in sorted(missing):
         errors.append(f"{locale}: L.{key} missing")
     for key in sorted(set(strings) - set(english)):

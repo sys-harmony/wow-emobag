@@ -23,7 +23,7 @@ Everything below lives in `Emobag/`, the addon folder.
 | `Quality.lua` | Counting uses, and the quality they give |
 | `Lines.lua` | The player's `/me` lines: words that fill themselves in, crafting, playing |
 | `Bars.lua` | The macros behind drag and drop |
-| `Bag.lua` | The window: favorite slots, tabs, pages, search, tooltips, right-click menu |
+| `Bag.lua` | The window: favorite slots, tabs, scrolling grid, search, tooltips, right-click menu |
 | `Workshop.lua` | The bottom of the window, where `/me` lines are written |
 | `Options.lua` | Options panel, add-ons menu button, key bindings |
 | `Minimap.lua` | The minimap button |
@@ -53,7 +53,7 @@ One entry in `Emotes.lua`: token, category, icon, and optionally a joke binding 
 { "CHICKEN", "SILLY", "Spell_Magic_PolymorphChicken", "SHAME" },
 ```
 
-Icons are the game's own (`Interface\Icons\...`). A missing one shows as a green square: look at every page of the bag after a change.
+Icons are the game's own (`Interface\Icons\...`). A missing one shows as a green square: scroll through the whole bag after a change.
 
 To give it an item text, add a line to **every** file of `Locales/`: its name, then its effect.
 

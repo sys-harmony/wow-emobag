@@ -1,14 +1,14 @@
--- Emobag - Bag: the window, its favorite slots, its tabs and its pages of emotes
+-- Emobag - Bag: the window, its favorite slots, its tabs and its scrolling grid of emotes
 local ADDON, ns = ...
 local L = ns.L
 
 local COLUMNS, ROWS, SLOT, GAP = 8, 5, 37, 5
-local PER_PAGE = COLUMNS * ROWS
-local WIDTH, HEIGHT, LEFT = 360, 456, 14
-local GRID_WIDTH = COLUMNS * SLOT + (COLUMNS - 1) * GAP
+local WIDTH, HEIGHT, LEFT = 380, 456, 14
+local INNER_WIDTH = WIDTH - 2 * LEFT
+local GRID_WIDTH, GRID_HEIGHT = COLUMNS * (SLOT + GAP) - GAP, ROWS * (SLOT + GAP) - GAP
 local FAVORITES_Y, GRID_Y = -75, -139
 local ICONS = "Interface\\Icons\\"
-ns.ICONS, ns.BAG_LEFT, ns.BAG_GRID_WIDTH = ICONS, LEFT, GRID_WIDTH
+ns.ICONS, ns.BAG_LEFT, ns.BAG_INNER_WIDTH = ICONS, LEFT, INNER_WIDTH
 
 local TABS = {   -- { category, icon }; the first one shows everything
     { "ALL", "INV_Misc_Bag_08" }, { "MINE", "INV_Hammer_20" },
@@ -17,27 +17,29 @@ local TABS = {   -- { category, icon }; the first one shows everything
 }
 
 local bag
-local category, page = "ALL", 1
+local category = "ALL"
+local items = {}             -- what the tab or the search shows
+local top, lastTop = 0, 0    -- rows above the first visible one: now, and at the bottom
 
 ------------------------------------------------------------------------
--- What the pages show
+-- What the bag shows
 ------------------------------------------------------------------------
 -- A search looks in the whole bag, whatever the tab.
 local function VisibleItems()
     local search = ns.Fold(strtrim(bag.SearchBox:GetText() or ""))
-    local items = {}
+    local found = {}
     local function add(list)
         for _, item in ipairs(list) do
             if search ~= "" then
-                if item.search:find(search, 1, true) then items[#items + 1] = item end
+                if item.search:find(search, 1, true) then found[#found + 1] = item end
             elseif category == "ALL" or item.category == category then
-                items[#items + 1] = item
+                found[#found + 1] = item
             end
         end
     end
     add(ns.LineItems())
     add(ns.emotes)
-    return items, search ~= ""
+    return found, search ~= ""
 end
 
 ------------------------------------------------------------------------
@@ -234,6 +236,23 @@ end
 ------------------------------------------------------------------------
 -- Drawing the bag
 ------------------------------------------------------------------------
+local function ShowRows()
+    for i, slot in ipairs(bag.slots) do
+        FillSlot(slot, items[top * COLUMNS + i])
+        if GameTooltip:IsShown() and GameTooltip:IsOwned(slot) then   -- another item is under the mouse
+            if slot.item then ShowTooltip(slot) else GameTooltip:Hide() end
+        end
+    end
+end
+
+-- The bar moves freely, the grid by whole rows.
+local function OnScroll(_, percentage)
+    local row = math.floor(percentage * lastTop + .5)
+    if row == top then return end
+    top = row
+    ShowRows()
+end
+
 function ns.RefreshBag()
     if not (bag and bag:IsShown()) then return end
     for index, slot in ipairs(bag.favorites) do
@@ -241,28 +260,25 @@ function ns.RefreshBag()
         FillSlot(slot, key and ns.ItemByKey(key) or nil)
     end
 
-    local items, searching = VisibleItems()
-    local pages = math.max(1, math.ceil(#items / PER_PAGE))
-    page = math.max(1, math.min(page, pages))
-    for i, slot in ipairs(bag.slots) do FillSlot(slot, items[(page - 1) * PER_PAGE + i]) end
+    local searching
+    items, searching = VisibleItems()
+    local rows = math.ceil(#items / COLUMNS)
+    lastTop = math.max(0, rows - ROWS)
+    top = math.min(top, lastTop)
+    local scrolls = lastTop > 0
+    bag.ScrollBar:SetVisibleExtentPercentage(scrolls and ROWS / rows or 1)
+    bag.ScrollBar:SetPanExtentPercentage(scrolls and 1 / lastTop or 0)   -- an arrow moves one row
+    bag.ScrollBar:SetScrollPercentage(scrolls and top / lastTop or 0)
+    ShowRows()
 
     bag.Title:SetText(searching and L.SEARCH_RESULTS or L["CAT_" .. category])
     bag.Empty:SetShown(#items == 0)
     bag.Empty:SetText(searching and L.EMPTY_SEARCH or L.EMPTY_MINE)
-    bag.Page:SetText(L.PAGE:format(page, pages))
-    bag.Previous:SetEnabled(page > 1)
-    bag.Next:SetEnabled(page < pages)
     for _, tab in ipairs(bag.tabs) do tab:SetChecked(not searching and tab.category == category) end
 end
 
-local function TurnPage(step)
-    page = page + step
-    ns.PlayKit("IG_ABILITY_PAGE_TURN")
-    ns.RefreshBag()
-end
-
 function ns.ShowCategory(name)
-    category, page = name, 1
+    category, top = name, 0
     if bag.SearchBox:GetText() ~= "" then bag.SearchBox:SetText("") end
     ns.RefreshBag()
 end
@@ -296,22 +312,10 @@ local function CreateTab(parent, index, name, icon)
     return tab
 end
 
-local function CreatePageButton(parent, side, step)
-    local b = CreateFrame("Button", nil, parent)
-    b:SetSize(26, 26)
-    local file = "Interface\\Buttons\\UI-SpellbookIcon-" .. side .. "Page-"
-    b:SetNormalTexture(file .. "Up")
-    b:SetPushedTexture(file .. "Down")
-    b:SetDisabledTexture(file .. "Disabled")
-    b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
-    b:SetScript("OnClick", function() TurnPage(step) end)
-    return b
-end
-
 function ns.CreateDivider(parent, y)
     local line = parent:CreateTexture(nil, "ARTWORK")
     line:SetColorTexture(1, .82, 0, .25)
-    line:SetSize(GRID_WIDTH, 1)
+    line:SetSize(INNER_WIDTH, 1)
     line:SetPoint("TOPLEFT", LEFT, y)
 end
 
@@ -336,7 +340,7 @@ local function CreateBag()
     f:SetScript("OnDragStart", f.StartMoving)
     f:SetScript("OnDragStop", SavePosition)
     f:EnableMouseWheel(true)
-    f:SetScript("OnMouseWheel", function(_, delta) TurnPage(delta > 0 and -1 or 1) end)
+    f:SetScript("OnMouseWheel", function(_, delta) f.ScrollBar:OnMouseWheel(delta) end)
     f:SetScript("OnReceiveDrag", OnDrop)
     f:SetScript("OnShow", function()
         ns.PlayKit("IG_BACKPACK_OPEN")
@@ -352,20 +356,12 @@ local function CreateBag()
     table.insert(UISpecialFrames, "EmobagFrame")   -- closes with Escape
 
     f.SearchBox = CreateFrame("EditBox", nil, f, "SearchBoxTemplate")
-    f.SearchBox:SetSize(150, 20)
+    f.SearchBox:SetSize(WIDTH - LEFT - 74, 20)
     f.SearchBox:SetPoint("TOPLEFT", 74, -31)
     f.SearchBox:HookScript("OnTextChanged", function()
-        page = 1
+        top = 0
         ns.RefreshBag()
     end)
-
-    f.Next = CreatePageButton(f, "Next", 1)
-    f.Next:SetPoint("TOPRIGHT", -10, -28)
-    f.Page = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    f.Page:SetWidth(46)
-    f.Page:SetPoint("RIGHT", f.Next, "LEFT", 0, 0)
-    f.Previous = CreatePageButton(f, "Prev", -1)
-    f.Previous:SetPoint("RIGHT", f.Page, "LEFT", 0, 0)
 
     local label = f:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
     label:SetPoint("TOPLEFT", LEFT, -60)
@@ -380,16 +376,20 @@ local function CreateBag()
 
     f.Title = f:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
     f.Title:SetPoint("TOPLEFT", LEFT, -124)
-    for i = 1, PER_PAGE do
+    for i = 1, COLUMNS * ROWS do
         local slot = CreateSlot(f)
         local column, row = (i - 1) % COLUMNS, math.floor((i - 1) / COLUMNS)
         slot:SetPoint("TOPLEFT", LEFT + column * (SLOT + GAP), GRID_Y - row * (SLOT + GAP))
         f.slots[i] = slot
     end
+    f.ScrollBar = CreateFrame("EventFrame", nil, f, "MinimalScrollBar")
+    f.ScrollBar:SetHeight(GRID_HEIGHT)
+    f.ScrollBar:SetPoint("TOPLEFT", LEFT + GRID_WIDTH + 10, GRID_Y)
+    f.ScrollBar:RegisterCallback("OnScroll", OnScroll, f)
     local over = CreateFrame("Frame", nil, f)   -- above the slots
     over:SetFrameLevel(f:GetFrameLevel() + 20)
     over:SetSize(GRID_WIDTH - 40, 60)
-    over:SetPoint("TOP", f, "TOP", 0, GRID_Y - 70)
+    over:SetPoint("TOP", f, "TOPLEFT", LEFT + GRID_WIDTH / 2, GRID_Y - 70)
     f.Empty = over:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     f.Empty:SetAllPoints()
     ns.CreateDivider(f, -350)
