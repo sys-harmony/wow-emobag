@@ -2,7 +2,7 @@
 
 **Every emote of World of Warcraft: Forever, in one bag. Drag them to your action bars, craft your own _/me_, and level the chicken up to legendary.**
 
-You know `/dance` and `/chicken`. The game has more than 250 others, and nobody remembers them. Emobag gives each one an icon, a place and a completely useless item effect.
+You know `/dance` and `/chicken`. The game has more than 250 others, and nobody remembers them. Emobag gives each one an icon and a place, and 45 of them a completely useless item effect.
 
 🇫🇷 _Version française plus bas._
 
@@ -67,7 +67,7 @@ Leave a comment here or open an issue on [GitHub](https://github.com/sys-harmony
 
 **Toutes les emotes de World of Warcraft: Forever dans un sac. Glisse-les sur tes barres d'action, fabrique tes propres _/me_, et monte le poulet jusqu'à légendaire.**
 
-Tu connais `/danser` et `/poulet`. Le jeu en a plus de 250 autres, et personne ne s'en souvient. Emobag donne à chacune une icône, une place et un effet d'objet parfaitement inutile.
+Tu connais `/danser` et `/poulet`. Le jeu en a plus de 250 autres, et personne ne s'en souvient. Emobag donne à chacune une icône et une place, et à 45 d'entre elles un effet d'objet parfaitement inutile.
 
 ## ✦ Fonctions
 
