@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0-beta (2026-12-27)
 
 - **Eight hidden emotes.** The game has emotes it never gives a command for: raise your glass, wish good luck, call a ceasefire, complain about the smell... They are now in the bag, and Emobag adds their commands to the chat, in your language and in English: `/toast`, `/goodluck`, `/fail`, `/serious`, `/ceasefire`, `/stink`, `/shake` and `/moan`.
 - **Emotes that did nothing.** Nine emotes are gone from the bag, such as `/quack`, `/huzzah` and `/mountspecial`: they belong to modern WoW, and Forever does not have them. The cat takes over the duck's joke.
