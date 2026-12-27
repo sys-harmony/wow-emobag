@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "Você solta um rugido selvagem. Que feroz!", "Você solta um rugido selvagem para %s. Que feroz!" },
     ROFL = { "Você rola no chão de tanto rir.", "Você rola no chão de tanto rir de %s." },
     ROLLEYES = { "Você não está nem aí.", "Você não está nem aí para %s." },
+    RUDE = { "Você faz um gesto grosseiro.", "Você faz um gesto grosseiro para %s." },
     RUFFLE = { "Você desarruma o cabelo.", "Você desarruma o cabelo de %s." },
     SAD = { "Você baixa a cabeça de abatimento.", "" },
     SALUTE = { "Você presta continência.", "Você saúda %s com respeito." },

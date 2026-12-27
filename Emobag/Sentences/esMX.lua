@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "Ruges con energía. ¡Toda una fiera!", "Ruges con energía ante %s. ¡Toda una fiera!" },
     ROFL = { "Te tiras al suelo riéndote.", "Te tiras al suelo riéndote de %s." },
     ROLLEYES = { "Giras los ojos.", "Giras los ojos frente a %s." },
+    RUDE = { "Haces un gesto obsceno.", "Haces un gesto obsceno a %s." },
     RUFFLE = { "Te despeinas.", "Despeinas a %s." },
     SAD = { "Bajas la cabeza con exasperación.", "" },
     SALUTE = { "Te pones en posición de firme y saludas.", "Saludas a %s con respeto." },

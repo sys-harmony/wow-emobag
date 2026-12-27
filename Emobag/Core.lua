@@ -19,15 +19,7 @@ local DEFAULTS = {
 }
 -- [n] upgrades data from schema n to n + 1. Never edit a published one: add the next.
 local MIGRATIONS = {
-    function(db)   -- 1: /rude and /rasp become one item
-        local uses, favorites = db.uses or {}, db.favorites or {}
-        if uses.RUDE then uses.RASP, uses.RUDE = (uses.RASP or 0) + uses.RUDE, nil end
-        local taken
-        for _, key in pairs(favorites) do taken = taken or key == "RASP" end
-        for slot, key in pairs(favorites) do
-            if key == "RUDE" then favorites[slot] = not taken and "RASP" or nil end
-        end
-    end,
+    function() end,   -- 1: 0.3.0 added up /rude and /rasp here; they are two items again
 }
 
 local function copyDefaults(src, dst)

@@ -139,6 +139,6 @@ E.INCOMING  = { "Sie kommen!", "Verkündet den Pull, den Ihr gerade verursacht h
 E.FLEE      = { "Flucht", "Erhöht Euer Tempo. Lässt den Tank zurück." }
 E.HEALME    = { "Heilt mich", "Der Heiler hat es gesehen. Der Heiler wählt aus." }
 E.OOM       = { "Kein Mana", "Teilt das Problem des Heilers mit der ganzen Gruppe." }
-E.RASP      = { "Unflätige Geste", "Wird in jeder Sprache verstanden, sogar von der anderen Fraktion." }
+E.RUDE      = { "Unflätige Geste", "Wird in jeder Sprache verstanden, sogar von der anderen Fraktion." }
 E.TAUNT     = { "Spott", "Lockt jedes Monster an, nur nicht das richtige." }
 E.SURRENDER = { "Weiße Fahne", "Beendet den Kampf. Der Boss weiß womöglich nichts davon." }

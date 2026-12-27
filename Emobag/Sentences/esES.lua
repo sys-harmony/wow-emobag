@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "Ruges vigorosamente. ¡Toda una fiera!", "Ruges vigorosamente ante %s. ¡Toda una fiera!" },
     ROFL = { "Te partes el culo de risa.", "Te partes el culo de risa de %s." },
     ROLLEYES = { "Pones los ojos en blanco.", "Le pones los ojos en blanco a %s." },
+    RUDE = { "Haces un gesto obsceno.", "Haces un gesto obsceno a %s." },
     RUFFLE = { "Te revuelves el pelo.", "Le revuelves el pelo a %s." },
     SAD = { "Agachas la cabeza con abatimiento.", "" },
     SALUTE = { "Te pones en posición de firme y saludas.", "Saludas a %s con respeto." },

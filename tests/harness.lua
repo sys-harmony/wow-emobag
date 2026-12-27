@@ -321,7 +321,6 @@ local function LoadClientEmotes(source)
         end
     end
     for token in source:gmatch('{ "(%u+)", "%u+", "[%w_&]+"') do if token ~= "TWIDDLE" then add(token) end end
-    add("RUDE")   -- the addon has it under RASP
     for token in ("READ LEAN WINCE HUZZAH IMPRESSED MAGNIFICENT QUACK FORTHEALLIANCE FORTHEHORDE MOUNTSPECIAL"):gmatch("%u+") do add(token) end
     add("UNUSED")
     add("NEWDANCE")

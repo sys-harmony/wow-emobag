@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "Ihr brüllt wie ein wildes Tier. Wie furchterregend!", "Ihr brüllt %s wie ein wildes Tier an. Wie furchterregend!" },
     ROFL = { "Ihr wälzt Euch vor Lachen auf dem Boden.", "Ihr lacht %s aus und wälzt Euch dabei vor Vernügen auf dem Boden." },
     ROLLEYES = { "Ihr rollt mit den Augen.", "Ihr rollt wegen %s mit den Augen." },
+    RUDE = { "Ihr macht eine unflätige Geste.", "Ihr zeigt %s eine unflätige Geste." },
     RUFFLE = { "Ihr rauft Euch die Haare.", "Ihr wuschelt %s durchs Haar." },
     SAD = { "Ihr lasst den Kopf hängen.", "" },
     SALUTE = { "Ihr steht stramm und grüßt.", "Ihr grüßt %s voller Respekt." },

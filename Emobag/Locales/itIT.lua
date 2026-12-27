@@ -139,6 +139,6 @@ E.INCOMING  = { "Arrivano!", "Annuncia il pull che hai appena causato." }
 E.FLEE      = { "Fuga", "Aumenta la tua velocità. Lascia indietro il difensore." }
 E.HEALME    = { "Curatemi", "Il guaritore ha visto. Il guaritore sta scegliendo." }
 E.OOM       = { "Mana finito", "Condivide il problema del guaritore con tutto il gruppo." }
-E.RASP      = { "Gestaccio", "Si capisce in tutte le lingue, anche nell'altra fazione." }
+E.RUDE      = { "Gestaccio", "Si capisce in tutte le lingue, anche nell'altra fazione." }
 E.TAUNT     = { "Provocazione", "Attira tutti i mostri tranne quello giusto." }
 E.SURRENDER = { "Bandiera bianca", "Mette fine allo scontro. Forse il boss non è stato avvisato." }

@@ -140,6 +140,6 @@ E.INCOMING  = { "Incoming!", "Announces the pull you just caused." }
 E.FLEE      = { "Flee", "Increases your speed. Leaves the tank behind." }
 E.HEALME    = { "Heal Me", "The healer has seen. The healer is choosing." }
 E.OOM       = { "Out of Mana", "Shares the healer's problem with the whole group." }
-E.RASP      = { "Rude Gesture", "Understood in every language, even by the other faction." }
+E.RUDE      = { "Rude Gesture", "Understood in every language, even by the other faction." }
 E.TAUNT     = { "Taunt", "Attracts every monster but the right one." }
 E.SURRENDER = { "White Flag", "Ends the fight. The boss may not have been told." }

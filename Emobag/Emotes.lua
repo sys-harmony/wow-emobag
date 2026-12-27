@@ -103,7 +103,7 @@ local EMOTES = {
     { "SCRATCH", "SILLY", "INV_Misc_MonsterClaw_04" }, { "STARE", "SILLY", "Spell_Shadow_EvilEye" },
     { "TAP", "SILLY", "INV_Boots_05" }, { "DUCK", "SILLY", "INV_Helmet_13" },
     { "POUNCE", "SILLY", "Ability_Druid_SupriseAttack" }, { "PURR", "SILLY", "Ability_Mount_JungleTiger" },
-    { "RAISE", "SILLY", "Spell_Holy_SealOfProtection" },
+    { "RAISE", "SILLY", "Spell_Holy_SealOfProtection" }, { "RASP", "SILLY", "INV_Misc_MonsterClaw_02" },
     { "SHOO", "SILLY", "Spell_Nature_Cyclone" }, { "SLAP", "SILLY", "INV_Gauntlets_10" },
     { "SNIFF", "SILLY", "INV_Misc_Herb_16" }, { "TICKLE", "SILLY", "INV_Feather_01" },
     { "TEASE", "SILLY", "INV_Feather_10" }, { "PINCH", "SILLY", "INV_Misc_MonsterClaw_01" },
@@ -122,7 +122,7 @@ local EMOTES = {
     { "ROAR", "WAR", "Ability_Druid_DemoralizingRoar" }, { "CHARGE", "WAR", "Ability_Warrior_Charge" },
     { "INCOMING", "WAR", "Ability_Hunter_SniperShot" }, { "FLEE", "WAR", "Ability_Rogue_Sprint" },
     { "HEALME", "WAR", "Spell_Holy_FlashHeal" }, { "OOM", "WAR", "INV_Potion_76" },
-    { "RASP", "WAR", "Ability_Warrior_PunishingBlow" }, { "TAUNT", "WAR", "Spell_Nature_Reincarnation" },
+    { "RUDE", "WAR", "Ability_Warrior_PunishingBlow" }, { "TAUNT", "WAR", "Spell_Nature_Reincarnation" },
     { "SURRENDER", "WAR", "INV_BannerPVP_01" }, { "HELPME", "WAR", "INV_Misc_Bell_01" },
     { "THREATEN", "WAR", "Ability_Warrior_Challange" }, { "GLOAT", "WAR", "INV_Misc_Head_Human_01" },
     { "GLARE", "WAR", "Spell_Shadow_EvilEye" }, { "GRIN", "WAR", "INV_Mask_04" }, { "SMIRK", "WAR", "INV_Mask_04" },
@@ -159,9 +159,6 @@ local HIDDEN = {
     TOAST = "/toast", GOODLUCK = "/goodluck", FAIL = "/fail", SERIOUS = "/serious",
     STOPATTACK = "/ceasefire", STINK = "/stink", SHAKE = "/shake", MOAN = "/moan",
 }
-
--- The game has this gesture twice, with the same words. RASP is the one with a voice.
-local TWINS = { RASP = "RUDE" }
 
 -- The client lists an emote's commands in its own language and in English, in no fixed order.
 -- English ones are the tokens and these words.
@@ -262,11 +259,6 @@ function ns.BuildEmotes()
         }
         item.search = ns.Fold(item.name .. "\n" .. table.concat(known, "\n") .. "\n" .. token)
         byToken[token] = item
-        local twin = TWINS[token]
-        if commands[twin] then
-            item.search = item.search .. "\n" .. ns.Fold(table.concat(commands[twin], "\n"))
-            byToken[twin] = item
-        end
         table.insert(ns.emotes, item)
         table.insert(ns.emotesByName, item)
     end

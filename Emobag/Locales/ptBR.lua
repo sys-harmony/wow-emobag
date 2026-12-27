@@ -139,6 +139,6 @@ E.INCOMING  = { "Lá vêm eles!", "Anuncia o pull que você acabou de causar." }
 E.FLEE      = { "Fuga", "Aumenta a sua velocidade. Deixa o tanque para trás." }
 E.HEALME    = { "Me cura", "O curador viu. O curador está escolhendo." }
 E.OOM       = { "Sem mana", "Divide o problema do curador com o grupo todo." }
-E.RASP      = { "Gesto obsceno", "Compreendido em todas as línguas, até pela outra facção." }
+E.RUDE      = { "Gesto obsceno", "Compreendido em todas as línguas, até pela outra facção." }
 E.TAUNT     = { "Provocação", "Atrai todos os monstros, menos o certo." }
 E.SURRENDER = { "Bandeira branca", "Encerra a luta. Talvez o chefe não tenha sido avisado." }

@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "Vous rugissez bestialement. Quelle férocité !", "Vous hurlez sur %s. Quelle violence !" },
     ROFL = { "Vous vous roulez au sol en riant.", "Vous vous roulez au sol en vous moquant |2 %s." },
     ROLLEYES = { "Vous roulez des yeux.", "Vous roulez des yeux en regardant %s." },
+    RUDE = { "Vous faites un geste grossier.", "Vous faites un geste grossier à %s." },
     RUFFLE = { "Vous vous décoiffez.", "Vous décoiffez %s." },
     SAD = { "Vous baissez la tête de découragement.", "" },
     SALUTE = { "Vous êtes au garde-à-vous et saluez.", "Vous saluez %s respectueusement." },

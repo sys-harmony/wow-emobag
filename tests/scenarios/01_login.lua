@@ -45,9 +45,8 @@ if T.LOCALE == "deDE" then
     check(ns.byToken.CONFUSED.command == "/confused" and ns.byToken.PUZZLE.command == "/verwirrt" and ns.byToken.PAT.command == "/pat",
         "a shared command goes to the emote it plays, capitals or not")
 end
-local rasp = ns.byToken.RASP
-check(rasp.command == "/rasp" and ns.byToken.RUDE == rasp and ns.ItemByCommand("/rude") == rasp and rasp.search:find("/rude", 1, true),
-    "/rude and /rasp are one item, the one with a voice")
+check(ns.ItemByCommand("/rude") == ns.byToken.RUDE and ns.ItemByCommand("/rasp") == ns.byToken.RASP and ns.byToken.RUDE ~= ns.byToken.RASP,
+    "/rude and /rasp are two items")
 if T.LOCALE == "koKR" then
     check(ns.byToken.BOGGLE.command == "/boggle" and not ns.ItemByCommand("/움찔"), "a command that leads to a missing emote is not used")
 end
@@ -79,12 +78,10 @@ EmobagDB = { schema = 1, sound = "yes", uses = { WAVE = 3 }, favorites = { [2] =
 ns.LoadData()
 check(#EmobagDB.lines == 0 and EmobagDB.uses.WAVE == 3 and EmobagDB.favorites[2] == "WAVE", "a player who threw the starter lines away does not get them back")
 check(EmobagDB.sound == true and EmobagDB.announce == true, "a broken or missing setting gets its default")
-EmobagDB = { schema = 1, uses = { RUDE = 9, RASP = 2 }, favorites = { [3] = "RUDE" } }
+EmobagDB = { schema = 1, uses = { RUDE = 9, RASP = 2 }, favorites = { "RASP", "WAVE", "RUDE" } }
 ns.LoadData()
-check(EmobagDB.schema == 2 and EmobagDB.uses.RASP == 11 and EmobagDB.uses.RUDE == nil and EmobagDB.favorites[3] == "RASP", "/rude hands its uses and its favorite slot to /rasp")
-EmobagDB = { schema = 1, favorites = { "RASP", "WAVE", "RUDE" } }
-ns.LoadData()
-check(EmobagDB.favorites[1] == "RASP" and EmobagDB.favorites[2] == "WAVE" and EmobagDB.favorites[3] == nil, "which never takes two favorite slots")
+check(EmobagDB.schema == 2 and EmobagDB.uses.RUDE == 9 and EmobagDB.uses.RASP == 2 and EmobagDB.favorites[1] == "RASP" and EmobagDB.favorites[3] == "RUDE",
+    "/rude and /rasp keep their own uses and favorite slots")
 EmobagDB = mine
 ns.LoadData()
 check(ns.db == mine and #mine.lines == 2, "nothing is added twice")

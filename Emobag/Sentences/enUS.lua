@@ -177,6 +177,7 @@ ns.sentences = {
     ROAR = { "You roar with bestial vigor. So fierce!", "You roar with bestial vigor at %s. So fierce!" },
     ROFL = { "You roll on the floor laughing.", "You roll on the floor laughing at %s." },
     ROLLEYES = { "You roll your eyes.", "You roll your eyes at %s." },
+    RUDE = { "You make a rude gesture.", "You make a rude gesture at %s." },
     RUFFLE = { "You ruffle your hair.", "You ruffle %s's hair." },
     SAD = { "You hang your head dejectedly.", "" },
     SALUTE = { "You stand at attention and salute.", "You salute %s with respect." },
