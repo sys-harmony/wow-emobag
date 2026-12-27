@@ -12,7 +12,7 @@
 local LOCALE = LOCALE_UNDER_TEST or "frFR"
 
 local S = {
-    now = 1000, combat = false, chatLocked = false, faction = "Alliance",
+    now = 1000, combat = false, chatLocked = false,
     player = "Zoé", target = nil, zone = "Elwynn", place = "Goldshire",
     weapon = "|cnIQ1:|Hitem:25::::|h[Épée usée]|h|r",
     macros = { account = {}, character = {} },   -- { name =, icon =, body = }, kept sorted by name
@@ -246,7 +246,6 @@ local function hover(w) run(w, "OnEnter") return seen.tooltip end
 function GetLocale() return LOCALE end
 function GetTime() return S.now end
 function InCombatLockdown() return S.combat end
-function UnitFactionGroup() return S.faction end
 function strtrim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 local SECRET = setmetatable({}, { __tostring = function() error("a secret was read") end, __concat = function() error("a secret was read") end })
 function issecretvalue(v) return v == SECRET end
@@ -305,7 +304,7 @@ local LOCAL_COMMANDS = {
     deDE = { CONFUSED = { "/verwirrt", "/confused" }, PUZZLE = { "/verwirrt", "/puzzled" }, PAT = { "/Klaps", "/pat" },
              SMACK = { "/klaps", "/smack" } },
     ruRU = { CHICKEN = { "/курица", "/chicken" }, HELLO = { "/привет", "/hello" }, GREET = { "/привет", "/greet" } },
-    koKR = { CHICKEN = { "/닭", "/chicken" } },
+    koKR = { CHICKEN = { "/닭", "/chicken" }, BOGGLE = { "/움찔", "/boggle" }, WINCE = { "/움찔", "/wince" } },
 }
 MAXEMOTEINDEX = 400
 local function LoadClientEmotes(source)
@@ -320,6 +319,7 @@ local function LoadClientEmotes(source)
     end
     for token in source:gmatch('{ "(%u+)", "%u+", "[%w_&]+"') do if token ~= "TWIDDLE" then add(token) end end
     add("RUDE")   -- the addon has it under RASP
+    for token in ("READ LEAN WINCE HUZZAH IMPRESSED MAGNIFICENT QUACK FORTHEALLIANCE FORTHEHORDE MOUNTSPECIAL"):gmatch("%u+") do add(token) end
     add("UNUSED")
     add("NEWDANCE")
 end

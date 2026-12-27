@@ -121,7 +121,7 @@ E.TRAIN     = { "Petit train", "Tchou tchou. Il en faut toujours un de plus." }
 E.NOSEPICK  = { "Crotte de nez", "Requiert Minage (1). Rien de rare là-dedans." }
 E.LICK      = { "Léchouille", "Goûte la cible. Ça manque de sel." }
 E.MOON      = { "Pleine lune", "Montre à la cible votre meilleur profil." }
-E.QUACK     = { "Coin-coin", "N'invoque aucun canard. Ça valait le coup d'essayer." }
+E.MEOW      = { "Miaulement", "Appelle tous les chats à moins de 30 m. Aucun ne viendra." }
 -- Au combat
 E.ROAR      = { "Rugissement", "Intimide les ennemis à moins de 10 m. Bestioles uniquement." }
 E.CHARGE    = { "Chargez !", "Lance le combat avant que le soigneur ait fini de boire." }

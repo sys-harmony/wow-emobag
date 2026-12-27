@@ -116,7 +116,7 @@ end
 
 local function AddFavorite(key)
     for index = 1, COLUMNS do
-        if not ns.db.favorites[index] then return SetFavorite(index, key) end
+        if not ns.ItemByKey(ns.db.favorites[index]) then return SetFavorite(index, key) end
     end
     ns.Print(L.FAVORITES_FULL)
 end

@@ -17,7 +17,7 @@ check(#ns.emotes > 240, #ns.emotes .. " emotes")
 check(ns.byToken.TWIDDLE == nil, "an emote the client lacks is left out")
 check(ns.byToken.NEWDANCE and ns.byToken.NEWDANCE.name == "/newdance", "an emote newer than the addon is there")
 check(ns.byToken.UNUSED == nil, "the unused slot is left out")
-check(ns.byToken.FORTHEALLIANCE and not ns.byToken.FORTHEHORDE, "only the battle cry of the player's faction")
+check(not ns.byToken.QUACK and not ns.byToken.FORTHEALLIANCE and not ns.ItemByCommand("/quack"), "the emotes Forever does not have are left out")
 local texts = 0
 for token, own in pairs(ns.E) do
     if ns.byToken[token] and ns.byToken[token].name == own[1] and #own[2] > 10 then texts = texts + 1 end
@@ -47,6 +47,9 @@ end
 local rasp = ns.byToken.RASP
 check(rasp.command == "/rasp" and ns.byToken.RUDE == rasp and ns.ItemByCommand("/rude") == rasp and rasp.search:find("/rude", 1, true),
     "/rude and /rasp are one item, the one with a voice")
+if T.LOCALE == "koKR" then
+    check(ns.byToken.BOGGLE.command == "/boggle" and not ns.ItemByCommand("/움찔"), "a command that leads to a missing emote is not used")
+end
 check(ns.ItemByCommand("/burp") == burp and ns.ItemByCommand("/BURP") == burp, "every command still leads to its emote")
 
 T.section("the next logins")

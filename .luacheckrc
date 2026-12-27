@@ -33,5 +33,5 @@ read_globals = {
     "InCombatLockdown", "issecretvalue", "ITEM_CREATED_BY", "ITEM_QUALITY_COLORS",
     "ITEM_SPELL_TRIGGER_ONUSE", "MAXEMOTEINDEX", "MenuUtil", "Minimap", "NO", "PickupMacro", "PlaySound",
     "SendChatMessage", "Settings", "SOUNDKIT", "StaticPopup_Show", "strtrim", "UIErrorsFrame", "UIParent",
-    "UISpecialFrames", "UnitFactionGroup", "UnitName", "YES",
+    "UISpecialFrames", "UnitName", "YES",
 }

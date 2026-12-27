@@ -122,7 +122,7 @@ E.TRAIN     = { "Train", "Choo choo. There is always one more." }
 E.NOSEPICK  = { "Nose Pick", "Requires Mining (1). Nothing rare in there." }
 E.LICK      = { "Lick", "Tastes the target. Needs salt." }
 E.MOON      = { "Full Moon", "Shows the target your best side." }
-E.QUACK     = { "Quack", "Summons no duck. It was worth a try." }
+E.MEOW      = { "Meow", "Calls every cat within 30 yd. None of them will come." }
 -- To battle
 E.ROAR      = { "Roar", "Intimidates enemies within 10 yd. Critters only." }
 E.CHARGE    = { "Charge!", "Starts the fight before the healer has had a drink." }

@@ -57,16 +57,19 @@ check(favorites[3] == "ROAR", "goes to the first free slot")
 click(slots[3], "RightButton")
 T.choose(L.MENU_UNFAVORITE)
 check(favorites[3] == nil and slots[3].item == nil and slots[3].Star.shown, "and out of it")
-for i, token in ipairs({ "LICK", "MOO", "TRAIN", "QUACK" }) do
+for i, token in ipairs({ "LICK", "MOO", "TRAIN", "MEOW" }) do
     click(T.slot(token), "RightButton")
     T.choose(L.MENU_FAVORITE)
 end
-check(favorites[3] == "LICK" and favorites[8] == "QUACK", "eight slots")
+check(favorites[3] == "LICK" and favorites[8] == "MEOW", "eight slots")
 click(T.slot("ROAR"), "RightButton")
 T.choose(L.MENU_FAVORITE)
 check(T.last(seen.chat):find(L.FAVORITES_FULL, 1, true), "a ninth: says they are taken")
 favorites[6] = "GONE_FROM_THE_GAME"
 ns.RefreshBag()
 check(slots[6].item == nil, "a favorite the game no longer knows leaves an empty slot")
+click(T.slot("ROAR"), "RightButton")
+T.choose(L.MENU_FAVORITE)
+check(favorites[6] == "ROAR", "which can be used again")
 favorites[6] = nil
 ns.RefreshBag()

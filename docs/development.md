@@ -38,6 +38,8 @@ Everything in the bag is an item: a table with `key`, `category`, `icon`, `name`
 
 The client's emotes are read at login from its own globals (`EMOTE1_TOKEN`, `EMOTE1_CMD1`...). Most emotes have several commands, in the client's language and in English, in no fixed order; two emotes can share one, and the game then plays the last of them. `MainCommand` picks the one to show and to put in macros: a command that plays this emote and no other, in the client's language if there is one. `ENGLISH` in `Emotes.lua` tells the English ones.
 
+The client's list is the one of modern WoW, and Forever only has the emotes of Classic: the others would do nothing. They are in `MISSING`, in `Emotes.lua`. `tools/sentences.py` compares both lists with the game's files.
+
 An emote the client lacks is left out; one that `Emotes.lua` does not know goes to the Silly pouch with a default icon.
 
 ## Saved data

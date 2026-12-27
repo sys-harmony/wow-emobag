@@ -34,6 +34,9 @@ def quoted(text):
 def main(build):
     listed = set(re.findall(r'\{ "([A-Z]+)", "[A-Z]+", "', (ROOT / "Emotes.lua").read_text(encoding="utf-8")))
     tokens = {row["ID"]: row["Name"] for row in table("EmotesText", build, "enUS")}
+    print("in Emotes.lua, not in the game:", " ".join(sorted(listed - set(tokens.values()))) or "none")
+    missing = re.search(r"MISSING = \{(.*?)\}", (ROOT / "Emotes.lua").read_text(encoding="utf-8"), re.S)[1]
+    print("in MISSING, but in the game:", " ".join(sorted(set(re.findall("[A-Z]+", missing)) & set(tokens.values()))) or "none")
     for locale in LOCALES:
         sentences = {}
         for row in table("EmotesTextData", build, locale):

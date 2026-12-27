@@ -43,10 +43,8 @@ local EMOTES = {
     { "HUNGRY", "TAVERN", "INV_Misc_Food_11" }, { "LAYDOWN", "TAVERN", "INV_Crate_03" },
     { "YAWN", "TAVERN", "Spell_Nature_Sleep" }, { "TIRED", "TAVERN", "Spell_Nature_Sleep" },
     { "HAPPY", "TAVERN", "Spell_Holy_HolyBolt" }, { "PROUD", "TAVERN", "INV_Crown_01" },
-    { "VICTORY", "TAVERN", "INV_BannerPVP_02" }, { "HUZZAH", "TAVERN", "INV_Misc_Horn_01" },
-    { "DING", "TAVERN", "Spell_Holy_InnerFire" }, { "IMPRESSED", "TAVERN", "INV_Misc_Gem_Diamond_01" },
-    { "MAGNIFICENT", "TAVERN", "INV_Crown_02" }, { "MASSAGE", "TAVERN", "INV_Gauntlets_05" },
-    { "READ", "TAVERN", "INV_Misc_Book_06" }, { "LEAN", "TAVERN", "INV_Staff_08" },
+    { "VICTORY", "TAVERN", "INV_BannerPVP_02" }, { "DING", "TAVERN", "Spell_Holy_InnerFire" },
+    { "MASSAGE", "TAVERN", "INV_Gauntlets_05" },
     { "STAND", "TAVERN", "INV_Boots_05" }, { "WORK", "TAVERN", "INV_Pick_02" },
     -- Drama
     { "CRY", "DRAMA", "INV_Potion_71", "FEELINGS" }, { "ANGRY", "DRAMA", "Ability_Druid_ChallangingRoar" },
@@ -82,7 +80,7 @@ local EMOTES = {
     { "TWIDDLE", "DRAMA", "INV_Misc_PocketWatch_01" }, { "COVEREARS", "DRAMA", "INV_Helmet_15" },
     { "CROSSARMS", "DRAMA", "INV_Bracer_07" }, { "LOOK", "DRAMA", "INV_Misc_Spyglass_03" },
     { "LISTEN", "DRAMA", "INV_Misc_Ear_Human_02" }, { "WHOA", "DRAMA", "Spell_Nature_WispSplode" },
-    { "OOPS", "DRAMA", "INV_Misc_Bomb_05" }, { "WINCE", "DRAMA", "Spell_Shadow_DeathScream" },
+    { "OOPS", "DRAMA", "INV_Misc_Bomb_05" },
     { "EYEBROW", "DRAMA", "INV_Misc_Eye_01" }, { "SILENCE", "DRAMA", "Spell_Shadow_ImpPhaseShift" },
     { "MUTTER", "DRAMA", "Spell_Shadow_CurseOfTounges" }, { "BLANK", "DRAMA", "INV_Fabric_Linen_01" },
     { "ABSENT", "DRAMA", "Spell_Magic_LesserInvisibilty" }, { "TALK", "DRAMA", "INV_Letter_02" },
@@ -92,7 +90,7 @@ local EMOTES = {
     { "FART", "SILLY", "Spell_Nature_AbolishMagic", "SHAME" }, { "MOO", "SILLY", "INV_Misc_Head_Tauren_01" },
     { "TRAIN", "SILLY", "Ability_Mount_MechaStrider" }, { "NOSEPICK", "SILLY", "INV_Misc_Shovel_01", "SHAME" },
     { "LICK", "SILLY", "INV_Misc_Food_54" }, { "MOON", "SILLY", "INV_Pants_02", "SHAME" },
-    { "QUACK", "SILLY", "INV_Feather_05" }, { "MEOW", "SILLY", "Ability_Mount_WhiteTiger" },
+    { "MEOW", "SILLY", "Ability_Mount_WhiteTiger" },
     { "BOOP", "SILLY", "INV_Misc_Bone_02" }, { "BARK", "SILLY", "Ability_Hunter_Pet_Wolf" },
     { "BITE", "SILLY", "Ability_Druid_FerociousBite" }, { "BLEED", "SILLY", "Spell_Shadow_LifeDrain" },
     { "BLINK", "SILLY", "Spell_Arcane_Blink" }, { "BONK", "SILLY", "INV_Mace_01" },
@@ -113,7 +111,7 @@ local EMOTES = {
     { "BREATH", "SILLY", "Spell_Nature_Cyclone" }, { "BACKPACK", "SILLY", "INV_Misc_Bag_08" },
     { "ARM", "SILLY", "INV_Bracer_04" }, { "MAP", "SILLY", "INV_Misc_Map_01" },
     { "SEARCH", "SILLY", "INV_Misc_Spyglass_02" }, { "PULSE", "SILLY", "Spell_Nature_Lightning" },
-    { "MOUNTSPECIAL", "SILLY", "Ability_Mount_RidingHorse" }, { "SNEAK", "SILLY", "Ability_Stealth" },
+    { "SNEAK", "SILLY", "Ability_Stealth" },
     { "SHIFTY", "SILLY", "Ability_Rogue_Disguise" }, { "SMACK", "SILLY", "INV_Gauntlets_10" },
     { "SNAP", "SILLY", "INV_Gauntlets_06" }, { "BRB", "SILLY", "INV_Misc_PocketWatch_01" },
     -- To battle
@@ -131,7 +129,6 @@ local EMOTES = {
     { "READY", "WAR", "Ability_DualWield" }, { "VETO", "WAR", "Spell_ChargeNegative" },
     { "OPENFIRE", "WAR", "Spell_Fire_Fireball02" }, { "ATTACKMYTARGET", "WAR", "Ability_Hunter_SniperShot" },
     { "FOLLOW", "WAR", "Ability_Tracking" }, { "WAIT", "WAR", "Spell_Holy_BorrowedTime" },
-    { "FORTHEALLIANCE", "WAR", "INV_BannerPVP_02" }, { "FORTHEHORDE", "WAR", "INV_BannerPVP_01" },
     { "BLAME", "WAR", "INV_Misc_Bone_07" }, { "BRANDISH", "WAR", "INV_Sword_27" },
     { "ENEMY", "WAR", "Ability_DualWield" }, { "CHALLENGE", "WAR", "Ability_Warrior_Challange" },
     { "GO", "WAR", "Ability_Rogue_Sprint" }, { "GOING", "WAR", "INV_Boots_05" },
@@ -144,7 +141,12 @@ local EMOTES = {
 }
 
 local UNKNOWN_ICON = "INV_Misc_QuestionMark"
-local ENEMY_CRY = { FORTHEALLIANCE = "Horde", FORTHEHORDE = "Alliance" }   -- the cry of the other side
+
+-- The client's list is the one of modern WoW. Forever has the emotes of Classic, without these.
+local MISSING = {
+    READ = true, LEAN = true, WINCE = true, HUZZAH = true, IMPRESSED = true, MAGNIFICENT = true,
+    QUACK = true, FORTHEALLIANCE = true, FORTHEHORDE = true, MOUNTSPECIAL = true,
+}
 
 -- The game has this gesture twice, with the same words. RASP is the one with a voice.
 local TWINS = { RASP = "RUDE" }
@@ -169,7 +171,8 @@ ns.emotes, ns.emotesByName, ns.byToken = {}, {}, byToken
 -- Any command of the emote, in small or capital letters: "/dance", "/DANSER"...
 function ns.ItemByCommand(command) return byToken[owner[ns.Fold(command)]] end
 
--- token -> its commands. When two emotes share a command, the game plays the last one.
+-- token -> its commands. When two emotes share a command, the game plays the last one, even if
+-- that one is missing.
 local function ClientCommands()
     local commands, order = {}, {}
     for i = 1, MAXEMOTEINDEX or 700 do
@@ -179,11 +182,11 @@ local function ClientCommands()
             local j = 1
             local command = _G["EMOTE" .. i .. "_CMD1"]
             while command do
-                if not commands[token] then
+                if not commands[token] and not MISSING[token] then
                     commands[token] = {}
                     order[#order + 1] = token
                 end
-                table.insert(commands[token], command)
+                if commands[token] then table.insert(commands[token], command) end
                 owner[ns.Fold(command)] = token
                 j = j + 1
                 command = _G["EMOTE" .. i .. "_CMD" .. j]
@@ -213,10 +216,9 @@ end
 
 function ns.BuildEmotes()
     local commands, order = ClientCommands()
-    local faction = UnitFactionGroup("player")
     local function add(token, category, icon, bind)
         local known = commands[token]
-        if not known or byToken[token] or ENEMY_CRY[token] == faction then return end
+        if not known or byToken[token] then return end
         local own = ns.E[token]
         local command, english = MainCommand(token, known)
         local item = {

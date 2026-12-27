@@ -121,7 +121,7 @@ E.TRAIN     = { "Eisenbahn", "Tschu tschu. Einer geht immer noch." }
 E.NOSEPICK  = { "Nasebohren", "Benötigt Bergbau (1). Nichts Seltenes zu finden." }
 E.LICK      = { "Schlecken", "Kostet das Ziel. Da fehlt Salz." }
 E.MOON      = { "Vollmond", "Zeigt dem Ziel Eure Schokoladenseite." }
-E.QUACK     = { "Quak", "Beschwört keine Ente. Einen Versuch war es wert." }
+E.MEOW      = { "Miauen", "Ruft alle Katzen im Umkreis von 30 m. Keine wird kommen." }
 -- In die Schlacht
 E.ROAR      = { "Gebrüll", "Schüchtert Feinde im Umkreis von 10 Metern ein. Nur Kleintiere." }
 E.CHARGE    = { "Angriff!", "Beginnt den Kampf, bevor der Heiler ausgetrunken hat." }

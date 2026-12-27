@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Emotes that did nothing.** Nine emotes are gone from the bag, such as `/quack`, `/huzzah` and `/mountspecial`: they belong to modern WoW, and Forever does not have them. The cat takes over the duck's joke.
+
 ## 0.3.0-beta (2026-12-26)
 
 - **Emotes by name.** Two buttons beside the search box switch between the icons and the names: `/bow`, `/bye`, `/wave`... in alphabetical order. The bag remembers your choice, and a search always answers with names.

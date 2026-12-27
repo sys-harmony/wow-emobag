@@ -121,7 +121,7 @@ E.TRAIN     = { "Trenzinho", "Piuí, tchu tchu. Sempre cabe mais um." }
 E.NOSEPICK  = { "Dedo no nariz", "Requer Mineração (1). Nada raro lá dentro." }
 E.LICK      = { "Lambida", "Prova o alvo. Falta sal." }
 E.MOON      = { "Lua cheia", "Mostra ao alvo o seu melhor ângulo." }
-E.QUACK     = { "Quá quá", "Não evoca nenhum pato. Valeu a tentativa." }
+E.MEOW      = { "Miado", "Chama todos os gatos num raio de 30 m. Nenhum virá." }
 -- Para a batalha
 E.ROAR      = { "Rugido", "Intimida inimigos num raio de 10 m. Só bichinhos." }
 E.CHARGE    = { "Atacar!", "Começa a luta antes de o curador terminar de beber." }
