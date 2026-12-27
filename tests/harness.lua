@@ -249,6 +249,7 @@ function InCombatLockdown() return S.combat end
 function strtrim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 local SECRET = setmetatable({}, { __tostring = function() error("a secret was read") end, __concat = function() error("a secret was read") end })
 function issecretvalue(v) return v == SECRET end
+function UnitGUID(unit) assert(unit == "player"); return "Player-1-00000001" end
 function UnitName(unit)
     if unit == "player" then return S.player, "Clairval" end
     if S.target then return S.target, "Brumelune" end
@@ -326,7 +327,8 @@ local function LoadClientEmotes(source)
     add("NEWDANCE")
 end
 
--- Macros: sorted by name as in the game, so a new one moves the others.
+-- Macros: sorted by name as in the game, so a new one or a new name moves the others.
+local fire
 local LIMITS = { account = 120, character = 30 }
 Constants = { MacroConsts = { MAX_ACCOUNT_MACROS = 120, MAX_CHARACTER_MACROS = 30 } }
 local function MacroAt(index)
@@ -353,19 +355,23 @@ function CreateMacro(name, icon, body, forCharacter)
     local macro = { name = name, icon = icon, body = body }
     table.insert(list, macro)
     table.sort(list, function(a, b) return a.name < b.name end)
+    fire("UPDATE_MACROS")
     return IndexOf(macro)
 end
 function EditMacro(index, name, icon, body)
     assert(not S.combat, "blocked in combat")
-    CheckName(name)
-    local m = MacroAt(index)
-    m.name, m.icon, m.body = name, icon, body or m.body
+    if name then CheckName(name) end
+    local m, list = MacroAt(index)
+    m.name, m.icon, m.body = name or m.name, icon or m.icon, body or m.body
+    table.sort(list, function(a, b) return a.name < b.name end)
+    fire("UPDATE_MACROS")
 end
 function DeleteMacro(index)
     assert(not S.combat, "blocked in combat")
     local macro, list, i = MacroAt(index)
     for _, onBar in ipairs(bars) do assert(onBar ~= macro, "deleted a macro that is on a bar") end
     table.remove(list, i)
+    fire("UPDATE_MACROS")
 end
 function PickupMacro(index) assert(not S.combat, "blocked in combat"); S.cursor = assert(MacroAt(index)) end
 function GetCursorInfo() if S.cursor then return "macro", IndexOf(S.cursor) end end
@@ -464,7 +470,7 @@ for _, line in ipairs(TOC_FILES) do
     assert(loadfile(ADDON_DIR .. line:gsub("\\", "/")))("Emobag", ns)
 end
 
-local function fire(event, ...)
+function fire(event, ...)
     for _, w in ipairs(widgets) do if w.events[event] then run(w, "OnEvent", event, ...) end end
 end
 

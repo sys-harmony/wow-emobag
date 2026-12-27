@@ -14,7 +14,7 @@ You know `/dance` and `/chicken`. The game has more than 250 others, and nobody 
 *   **Hidden emotes** — eight emotes are in the game without any command to play them. Emobag gives them one, in the language of your game and in English: `/toast`, `/fail`, `/ceasefire`...
 *   **Icons or names** — two buttons switch between the icons and a list of commands in alphabetical order: `/bow`, `/bye`, `/wave`... in the language of your game, with the English one in the tooltip. The search box understands both, with or without accents.
 *   **No surprises** — before you click, the tooltip shows the sentence the game will write in your chat, with the name of your target.
-*   **Drag and drop** — drag an emote onto any action bar. Emobag writes the macro for you and uses the same one next time. An emote's button keeps working even if you turn the addon off, except for the eight hidden ones.
+*   **Drag and drop** — drag an emote onto any action bar. Emobag writes the macro for you and uses the same one next time. An emote's button keeps working even if you turn the addon off, except for the eight hidden ones. If you change the language of your game, your buttons follow at your next login.
 *   **8 favorite slots** — at the top of the bag. Drop what you use most, swap them around, and give each slot its own key: it works with the bag closed.
 *   **Your own /me** — write a line, choose an icon, craft it. It becomes an item of your bag, with your name on it. Change your mind later: every button already on your bars follows.
 *   **Words that fill themselves in** — write `{target}`, `{zone}`, `{place}` or `{weapon}`, and Emobag puts in who you are looking at, where you are and what you are holding.
@@ -76,7 +76,7 @@ Tu connais `/danser` et `/poulet`. Le jeu en a plus de 250 autres, et personne n
 *   **Emotes cachées** — huit emotes sont dans le jeu sans aucune commande pour les jouer. Emobag leur en donne une, dans la langue de ton jeu et en anglais : `/trinquer`, `/échec`, `/cessezlefeu`...
 *   **Icônes ou noms** — deux boutons pour passer des icônes à la liste des commandes, par ordre alphabétique : `/applaudir`, `/aurevoir`, `/danser`... dans la langue de ton jeu, avec la version anglaise dans l'infobulle. La recherche comprend les deux, avec ou sans accents.
 *   **Sans surprise** — avant de cliquer, l'infobulle montre la phrase que le jeu écrira dans ton chat, avec le nom de ta cible.
-*   **Glisser-déposer** — fais glisser une emote sur n'importe quelle barre d'action. Emobag écrit la macro à ta place et réutilise la même la fois suivante. Le bouton d'une emote marche même si tu désactives l'addon, sauf pour les huit emotes cachées.
+*   **Glisser-déposer** — fais glisser une emote sur n'importe quelle barre d'action. Emobag écrit la macro à ta place et réutilise la même la fois suivante. Le bouton d'une emote marche même si tu désactives l'addon, sauf pour les huit emotes cachées. Si tu changes la langue de ton jeu, tes boutons suivent à la connexion suivante.
 *   **8 cases de favoris** — en haut du sac. Dépose ce que tu utilises le plus, échange les places, et donne une touche à chaque case : elle marche même sac fermé.
 *   **Tes propres /me** — écris une phrase, choisis une icône, fabrique-la. Elle devient un objet de ton sac, avec ton nom dessus. Tu changes d'avis ? Modifie-la : tous les boutons déjà sur tes barres suivent.
 *   **Des mots qui se remplissent tout seuls** — écris `{cible}`, `{zone}`, `{lieu}` ou `{arme}`, et Emobag met qui tu regardes, où tu es et ce que tu tiens en main.

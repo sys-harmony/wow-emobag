@@ -1,6 +1,6 @@
 -- Emobag tests - dragging to action bars: the macros it takes.
 local T = ...
-local S, seen, ns, bars, check, drag = T.S, T.seen, T.ns, T.bars, T.check, T.drag
+local S, seen, ns, bars, check, drag, fire = T.S, T.seen, T.ns, T.bars, T.check, T.drag, T.fire
 local L = ns.L
 
 T.section("dragging an emote")
@@ -40,6 +40,37 @@ for _, item in ipairs(ns.emotes) do
     ns.DropMacro(select(2, GetCursorInfo()))
 end
 check(#S.macros.account == 0, "with a name the game accepts, and no macro left behind")
+
+T.section("the client changes language")
+-- What an earlier session noted in another language, where the words for BOW and HUG are swapped.
+local dance, bow, hug = ns.byToken.DANCE, ns.byToken.BOW, ns.byToken.HUG
+check(ns.db.macroLanguages.account == T.LOCALE and ns.db.commands[T.LOCALE][ns.Fold(bow.command)].token == "BOW", "the emotes on the bars are noted")
+ns.db.commands.xxXX = {
+    ["/fremd"] = { token = "DANCE", name = "Fremd" }, ["/gone"] = { token = "NOTHERE", name = "Gone" },
+    [ns.Fold(bow.command)] = { token = "HUG", name = "Umarmen" }, [ns.Fold(hug.command)] = { token = "BOW", name = "Beugen" },
+}
+ns.db.macroLanguages = { account = "xxXX", [UnitGUID("player")] = "xxXX", other = "xxXX" }
+local function macro(name, body) return { name = name, icon = "x", body = body } end
+local foreign, wasHug, wasBow, renamed = macro("Fremd", "/fremd\n"), macro("Umarmen", bow.command), macro("Beugen", hug.command), macro("zz", "/Fremd")
+local others = { macro("Gone", "/gone"), macro("Say", "/say hi"), macro("Two", "/fremd\n/say hi") }
+S.macros = { account = { wasBow, foreign, others[1], others[2], others[3], wasHug }, character = { renamed } }
+S.combat = true
+fire("UPDATE_MACROS")
+check(foreign.body == "/fremd\n" and ns.db.macroLanguages.account == "xxXX", "in combat, nothing moves")
+S.combat = false
+fire("PLAYER_REGEN_ENABLED")
+check(foreign.body == dance.command and foreign.name == ns.CutWords(dance.name, 16) and foreign.icon == "x", "a button of another language gets this one's command: " .. foreign.body)
+check(wasHug.body == hug.command and wasBow.body == bow.command and wasHug.name == ns.CutWords(hug.name, 16), "even when its word plays another emote here")
+check(renamed.body == dance.command and renamed.name == "zz", "a name the player chose stays")
+check(others[1].body == "/gone" and others[2].body == "/say hi" and others[3].body == "/fremd\n/say hi", "other macros are left alone")
+fire("UPDATE_MACROS")
+check(wasHug.body == hug.command and wasBow.body == bow.command, "it happens once")
+check(ns.db.macroLanguages.account == T.LOCALE and ns.db.macroLanguages.other == "xxXX", "and another character's macros wait for their turn")
+ns.db.macroLanguages, ns.db.commands.xxXX = { account = "xxXX" }, nil
+S.macros = { account = {}, character = {} }
+fire("UPDATE_MACROS")
+check(ns.db.macroLanguages.account == "xxXX", "macros the game has not loaded yet are not taken for translated")
+ns.db.macroLanguages = {}
 
 T.section("when it cannot be done")
 for i = 1, 120 do S.macros.account[i] = { name = ("M%03d"):format(i), icon = "x", body = "/say " .. i } end

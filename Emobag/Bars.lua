@@ -12,6 +12,8 @@ local function BodyOf(item)
     return item.line and "/emobag " .. item.line.id or item.command
 end
 
+local function NameOf(item) return ns.CutWords(item.name, NAME_BYTES) end
+
 local function EachMacro(visit)
     local account, character = GetNumMacros()
     for index = 1, account do
@@ -39,6 +41,58 @@ local function FindMacro(item)
     end)
 end
 
+-- To a client in another language, an emote's command means nothing, or another emote. So the
+-- addon notes which emote is behind each command of a macro, and the language the macros of the
+-- account and of each character are in. In another language, it rewrites them, once.
+local busy, waiting   -- waiting: they are to be rewritten after the fight
+
+function ns.TranslateMacros()
+    if busy or not ns.emotes[1] then return end
+    local here, commands, languages = GetLocale(), ns.db.commands, ns.db.macroLanguages
+    commands[here] = commands[here] or {}
+    local read, oldNames = {}, {}
+    busy, waiting = true, false
+    EachMacro(function(index)
+        local owner = index > MAX_ACCOUNT and UnitGUID("player") or "account"
+        local before = languages[owner] or here
+        if before ~= here and InCombatLockdown() then
+            waiting = true
+            return true
+        end
+        local _, _, body = GetMacroInfo(index)
+        local command = strtrim(body or "")
+        if before ~= here then
+            local known = commands[before] and commands[before][ns.Fold(command)]
+            local meant = known and ns.byToken[known.token]
+            if meant then
+                oldNames[meant.command] = known.name
+                if command ~= meant.command then EditMacro(index, nil, nil, meant.command) end
+                command = meant.command
+            end
+        end
+        local item = ns.ItemByCommand(command)
+        if item then commands[here][ns.Fold(command)] = { token = item.token, name = NameOf(item) } end
+        read[owner] = true
+    end)
+    if not waiting then
+        for owner in pairs(read) do languages[owner] = here end
+    end
+    -- Names come last: a new one moves the macro in the list. One the player chose stays.
+    for _ = 1, MAX_ACCOUNT + MAX_CHARACTER do
+        local renamed = EachMacro(function(index)
+            local name, _, body = GetMacroInfo(index)
+            local command = strtrim(body or "")
+            local item = oldNames[command] == name and ns.ItemByCommand(command)
+            if item and name ~= NameOf(item) then
+                EditMacro(index, NameOf(item))
+                return true
+            end
+        end)
+        if not renamed then break end
+    end
+    busy = false
+end
+
 local fresh   -- index of the macro made for the drag under way, nil when it already existed
 
 -- Puts the item on the cursor. The game forbids it in combat.
@@ -56,7 +110,7 @@ function ns.PickupItem(item)
             ns.Print(L.MACROS_FULL)
             return
         end
-        index = CreateMacro(ns.CutWords(item.name, NAME_BYTES), item.icon, BodyOf(item), forCharacter)
+        index = CreateMacro(NameOf(item), item.icon, BodyOf(item), forCharacter)
         fresh = index
     end
     if index then PickupMacro(index) end
@@ -84,12 +138,15 @@ function ns.UpdateMacro(item)
         return
     end
     local index = FindMacro(item)
-    if index then EditMacro(index, ns.CutWords(item.name, NAME_BYTES), item.icon) end
+    if index then EditMacro(index, NameOf(item), item.icon) end
 end
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_REGEN_ENABLED")
-frame:SetScript("OnEvent", function()
+frame:RegisterEvent("UPDATE_MACROS")
+frame:SetScript("OnEvent", function(_, event)
+    if event == "UPDATE_MACROS" then return ns.TranslateMacros() end
+    if waiting then ns.TranslateMacros() end
     for key in pairs(late) do
         late[key] = nil
         local item = ns.ItemByKey(key)

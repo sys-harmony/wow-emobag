@@ -16,6 +16,8 @@ local DEFAULTS = {
     favorites = {},   -- [slot 1-8] = key
     lines = {},       -- { id =, text =, icon =, by = }, oldest first; words as {target}, {zone}...
     nextLine = 1,
+    commands = {},         -- [language][command] = { token =, name = }: the emotes in macros, see Bars.lua
+    macroLanguages = {},   -- ["account" or a character's GUID] = the language its macros are in
 }
 -- [n] upgrades data from schema n to n + 1. Never edit a published one: add the next.
 local MIGRATIONS = {
@@ -138,6 +140,7 @@ frame:SetScript("OnEvent", function(self, event, name)
         ns.LoadData()
     elseif event == "PLAYER_LOGIN" then
         ns.BuildEmotes()   -- the player's faction is known from here
+        ns.TranslateMacros()
         ns.WatchEmotes()
         ns.InitOptions()
         ns.UpdateMinimapButton()

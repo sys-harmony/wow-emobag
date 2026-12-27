@@ -48,6 +48,8 @@ An emote the client lacks is left out; one that `Emotes.lua` does not know goes 
 
 Everything is in `EmobagDB`, for the account, with a `schema` number. To change its format, raise `SCHEMA` in `Core.lua` and add a numbered migration to `MIGRATIONS`. Never edit a migration that has been published: add a new one.
 
+Everything saved is independent of the client's language, but an emote's macro holds a command of that language: in another one, it does nothing, or plays another emote. `commands` notes the emote behind each command found in a macro, for each language, and `macroLanguages` the language the macros of the account and of each character are in. When it is not the client's, `TranslateMacros` in `Bars.lua` rewrites them at login, once. It only touches a macro that holds one emote command and nothing else, and leaves the name the player gave it.
+
 Lines are saved with English words (`{target}`), whatever the language they were typed in, so they survive a change of client language.
 
 A new option is declared in `DEFAULTS` (`Core.lua`) and in the `OPTIONS` list (`Options.lua`), with its texts in each language.
