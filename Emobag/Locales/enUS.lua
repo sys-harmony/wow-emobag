@@ -83,6 +83,16 @@ L.HELP_ME          = "/emobag me <text>: play a /me once, its {words} filled in"
 L.HELP_OPTIONS     = "/emobag options: open the options"
 L.HELP_MINIMAP     = "/emobag minimap: hide or show the minimap button"
 
+-- What to type for the emotes the game has no command for: one word, not one of the game's
+L.CMD_TOAST       = "/toast"
+L.CMD_GOODLUCK    = "/goodluck"
+L.CMD_FAIL        = "/fail"
+L.CMD_SERIOUS     = "/serious"
+L.CMD_STOPATTACK  = "/ceasefire"
+L.CMD_STINK       = "/stink"
+L.CMD_SHAKE       = "/shake"
+L.CMD_MOAN        = "/moan"
+
 -- Hello there
 E.WAVE      = { "Wave", "Catches the attention of the wrong person. 40 yd range." }
 E.HELLO     = { "Hello", "Starts a conversation you will have to finish." }

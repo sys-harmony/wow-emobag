@@ -82,6 +82,16 @@ L.HELP_ME          = "/emobag me <текст>: использовать /me од
 L.HELP_OPTIONS     = "/emobag options: открыть настройки"
 L.HELP_MINIMAP     = "/emobag minimap: скрыть или показать кнопку у миникарты"
 
+-- What to type for the emotes the game has no command for: one word, not one of the game's
+L.CMD_TOAST       = "/чокнуться"
+L.CMD_GOODLUCK    = "/успеха"
+L.CMD_FAIL        = "/провал"
+L.CMD_SERIOUS     = "/серьезно"
+L.CMD_STOPATTACK  = "/прекратить"
+L.CMD_STINK       = "/вонь"
+L.CMD_SHAKE       = "/вертеть"
+L.CMD_MOAN        = "/стон"
+
 -- Любезности
 E.WAVE      = { "Помахать", "Привлекает внимание не того человека. Радиус действия: 40 м." }
 E.HELLO     = { "Привет", "Начинает разговор, который придется закончить." }

@@ -82,6 +82,16 @@ L.HELP_ME          = "/emobag me <文字>：使用一次 /me，並填入其中�
 L.HELP_OPTIONS     = "/emobag options：打開選項"
 L.HELP_MINIMAP     = "/emobag minimap：隱藏或顯示小地圖按鈕"
 
+-- What to type for the emotes the game has no command for: one word, not one of the game's
+L.CMD_TOAST       = "/敬酒"
+L.CMD_GOODLUCK    = "/祝好運"
+L.CMD_FAIL        = "/失敗"
+L.CMD_SERIOUS     = "/嚴肅"
+L.CMD_STOPATTACK  = "/停火"
+L.CMD_STINK       = "/臭味"
+L.CMD_SHAKE       = "/扭屁股"
+L.CMD_MOAN        = "/哀號"
+
 -- 打招呼
 E.WAVE      = { "揮手", "引起錯誤的人注意。40碼距離。" }
 E.HELLO     = { "哈囉", "開啟一段你必須自己收尾的對話。" }

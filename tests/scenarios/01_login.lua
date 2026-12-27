@@ -1,6 +1,7 @@
 -- Emobag tests - first login: saved data, the starter lines, the list of emotes.
 local T = ...
 local S, seen, ns, fire, check = T.S, T.seen, T.ns, T.fire, T.check
+local L = ns.L
 
 T.section("login")
 fire("ADDON_LOADED", "SomethingElse")
@@ -51,6 +52,25 @@ if T.LOCALE == "koKR" then
     check(ns.byToken.BOGGLE.command == "/boggle" and not ns.ItemByCommand("/움찔"), "a command that leads to a missing emote is not used")
 end
 check(ns.ItemByCommand("/burp") == burp and ns.ItemByCommand("/BURP") == burp, "every command still leads to its emote")
+
+T.section("the emotes the game hides")
+local hidden, odd = 0, nil
+for token in ("MOAN SHAKE STINK TOAST GOODLUCK FAIL SERIOUS STOPATTACK"):gmatch("%u+") do
+    local item = ns.byToken[token]
+    hidden = hidden + (item and ns.SentenceOf(item) and 1 or 0)
+    if not item or T.plays(item.command) ~= token or not item.command:find("^/%S+$") then odd = token end
+end
+check(hidden == 8 and not odd, "all eight, each with a command of its own" .. (odd and ": " .. odd or ""))
+local toast = ns.byToken.TOAST
+check(toast.command == L.CMD_TOAST and T.plays("/toast") == "TOAST" and toast.english == (T.LOCALE ~= "enUS" and "/toast" or nil),
+    "in the client's language and in English: " .. toast.command)
+check(not T.plays("/stopattack") and not SlashCmdList.EMOBAG_WAVE, "and never over a command of the game")
+local played = #seen.emotes
+T.typed(toast.command)
+T.typed("/toast")
+check(#seen.emotes == played + 2 and T.last(seen.emotes) == "TOAST" and ns.db.uses.TOAST == 1, "typed, it plays and counts")
+ns.db.uses.TOAST = nil
+while #seen.emotes > played do table.remove(seen.emotes) end
 
 T.section("the next logins")
 -- LoadData on what an earlier session saved, before the real data goes back in place.

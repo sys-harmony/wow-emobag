@@ -20,8 +20,9 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/emobag), [Wago](htt
 ## Highlights
 
 - **The client's own emotes.** The list is read from the game at login, with each command in the player's language, and an emote added by a patch shows up without an update. The addon only adds a category, an icon and, for 45 of them, an item text ([`Emotes.lua`](Emobag/Emotes.lua)).
+- **The ones it hides.** Eight emotes are in the game's files, but have no command. The addon registers one for each, in the player's language and in English, and never takes a word the game already uses.
 - **What it will write.** Addons cannot read the sentence the game writes for an emote. They are taken from the game's files by [`sentences.py`](tools/sentences.py), so the tooltip can show it before the click ([`Sentences/`](Emobag/Sentences)).
-- **Drag and drop through macros.** Emotes have no place on an action bar of their own: the addon writes a macro when a drag starts, reuses any macro that already does the same, and deletes the new one if it never leaves the bag ([`Bars.lua`](Emobag/Bars.lua)). An emote's macro is its plain command, so it works without the addon.
+- **Drag and drop through macros.** Emotes have no place on an action bar of their own: the addon writes a macro when a drag starts, reuses any macro that already does the same, and deletes the new one if it never leaves the bag ([`Bars.lua`](Emobag/Bars.lua)). An emote's macro is its plain command, so it works without the addon, except for the hidden ones.
 - **Lines that stay editable.** A `/me` button calls the line by number: edit the line and every button follows. Numbers are never reused, so an old button cannot play the wrong line ([`Lines.lua`](Emobag/Lines.lua)).
 - **Every use counts.** Uses are counted where the game plays emotes, whether they come from the bag, a macro, the chat box or another addon ([`Quality.lua`](Emobag/Quality.lua)).
 - **Forever's rules.** Names the game keeps secret are never read, chat lockdowns are announced rather than hit, and nothing is dragged in combat.

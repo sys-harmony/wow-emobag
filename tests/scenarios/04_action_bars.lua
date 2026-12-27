@@ -27,6 +27,9 @@ check(T.last(bars).name == "AAA", "one that does the same is used as it is")
 table.insert(S.macros.account, 1, { name = "AAB", icon = "x", body = "/burp" })
 drag(T.slot("BURP"))
 check(T.last(bars).name == "AAB", "even with another command of the emote")
+drag(T.slot("STINK"))
+T.typed(T.last(bars).body)
+check(T.last(bars).body == ns.byToken.STINK.command and T.last(seen.emotes) == "STINK", "a hidden emote goes to the bars like the others")
 
 T.section("every item can be dragged")
 local held = S.macros

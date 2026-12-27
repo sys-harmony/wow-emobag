@@ -306,10 +306,13 @@ local LOCAL_COMMANDS = {
     ruRU = { CHICKEN = { "/курица", "/chicken" }, HELLO = { "/привет", "/hello" }, GREET = { "/привет", "/greet" } },
     koKR = { CHICKEN = { "/닭", "/chicken" }, BOGGLE = { "/움찔", "/boggle" }, WINCE = { "/움찔", "/wince" } },
 }
+-- Emotes the game has but does not list.
+local HIDDEN = " MOAN SHAKE STINK TOAST GOODLUCK FAIL SERIOUS STOPATTACK "
 MAXEMOTEINDEX = 400
 local function LoadClientEmotes(source)
     local index = 0
     local function add(token)
+        if HIDDEN:find(" " .. token .. " ", 1, true) then return end
         index = index + 1
         local english = "/" .. token:lower()
         _G["EMOTE" .. index .. "_TOKEN"] = token
@@ -369,8 +372,21 @@ function PickupMacro(index) assert(not S.combat, "blocked in combat"); S.cursor 
 function GetCursorInfo() if S.cursor then return "macro", IndexOf(S.cursor) end end
 function ClearCursor() S.cursor = nil end
 
+-- The function an addon gave to a command, and its name in SlashCmdList.
+local function slash(command)
+    for name, run in pairs(SlashCmdList) do
+        local i = 1
+        while _G["SLASH_" .. name .. i] do
+            if _G["SLASH_" .. name .. i]:lower() == command:lower() then return run, name end
+            i = i + 1
+        end
+    end
+end
+
 -- The emote a command plays: when two share it, the game keeps the last one.
 local function plays(command)
+    local _, name = slash(command)
+    if name then return name:match("^EMOBAG_(%u+)$") end
     local token
     for i = 1, MAXEMOTEINDEX do
         local j = 1
@@ -385,7 +401,8 @@ end
 -- What the game does with a line typed in the chat or run by a macro.
 local function typed(text)
     local command, rest = text:match("^(%S+)%s*(.-)$")
-    if command:lower() == SLASH_EMOBAG1 or command:lower() == SLASH_EMOBAG2 then return SlashCmdList.EMOBAG(rest) end
+    local run = slash(command)
+    if run then return run(rest) end
     return C_ChatInfo.PerformEmote(plays(command) or error("unknown command " .. command), "")
 end
 

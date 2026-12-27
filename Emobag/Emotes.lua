@@ -46,6 +46,7 @@ local EMOTES = {
     { "VICTORY", "TAVERN", "INV_BannerPVP_02" }, { "DING", "TAVERN", "Spell_Holy_InnerFire" },
     { "MASSAGE", "TAVERN", "INV_Gauntlets_05" },
     { "STAND", "TAVERN", "INV_Boots_05" }, { "WORK", "TAVERN", "INV_Pick_02" },
+    { "TOAST", "TAVERN", "INV_Drink_11" },
     -- Drama
     { "CRY", "DRAMA", "INV_Potion_71", "FEELINGS" }, { "ANGRY", "DRAMA", "Ability_Druid_ChallangingRoar" },
     { "BEG", "DRAMA", "INV_Misc_Coin_02" }, { "KNEEL", "DRAMA", "INV_Boots_02" },
@@ -85,6 +86,7 @@ local EMOTES = {
     { "MUTTER", "DRAMA", "Spell_Shadow_CurseOfTounges" }, { "BLANK", "DRAMA", "INV_Fabric_Linen_01" },
     { "ABSENT", "DRAMA", "Spell_Magic_LesserInvisibilty" }, { "TALK", "DRAMA", "INV_Letter_02" },
     { "TALKEX", "DRAMA", "Ability_Warrior_BattleShout" }, { "TALKQ", "DRAMA", "INV_Misc_QuestionMark" },
+    { "FAIL", "DRAMA", "Ability_Creature_Cursed_04" }, { "SERIOUS", "DRAMA", "INV_Misc_StoneTablet_05" },
     -- Silly
     { "CHICKEN", "SILLY", "Spell_Magic_PolymorphChicken", "SHAME" }, { "BURP", "SILLY", "INV_Drink_04", "SHAME" },
     { "FART", "SILLY", "Spell_Nature_AbolishMagic", "SHAME" }, { "MOO", "SILLY", "INV_Misc_Head_Tauren_01" },
@@ -114,6 +116,8 @@ local EMOTES = {
     { "SNEAK", "SILLY", "Ability_Stealth" },
     { "SHIFTY", "SILLY", "Ability_Rogue_Disguise" }, { "SMACK", "SILLY", "INV_Gauntlets_10" },
     { "SNAP", "SILLY", "INV_Gauntlets_06" }, { "BRB", "SILLY", "INV_Misc_PocketWatch_01" },
+    { "STINK", "SILLY", "Ability_Creature_Disease_02" }, { "SHAKE", "SILLY", "INV_Pants_06" },
+    { "MOAN", "SILLY", "Spell_Shadow_SoothingKiss" },
     -- To battle
     { "ROAR", "WAR", "Ability_Druid_DemoralizingRoar" }, { "CHARGE", "WAR", "Ability_Warrior_Charge" },
     { "INCOMING", "WAR", "Ability_Hunter_SniperShot" }, { "FLEE", "WAR", "Ability_Rogue_Sprint" },
@@ -138,6 +142,7 @@ local EMOTES = {
     { "SCOWL", "WAR", "Spell_Shadow_AntiShadow" }, { "SHAKEFIST", "WAR", "INV_Gauntlets_04" },
     { "SIGNAL", "WAR", "INV_Misc_Horn_02" }, { "SUSPICIOUS", "WAR", "INV_Misc_Eye_01" },
     { "WARN", "WAR", "INV_Misc_Bell_01" }, { "OBJECT", "WAR", "Spell_ChargeNegative" },
+    { "GOODLUCK", "WAR", "INV_Misc_Coin_01" }, { "STOPATTACK", "WAR", "Ability_Warrior_Disarm" },
 }
 
 local UNKNOWN_ICON = "INV_Misc_QuestionMark"
@@ -148,6 +153,13 @@ local MISSING = {
     QUACK = true, FORTHEALLIANCE = true, FORTHEHORDE = true, MOUNTSPECIAL = true,
 }
 
+-- Emotes the game has, but gives no command for. The addon adds two: a word of the client's language
+-- (CMD_ in Locales) and this English one.
+local HIDDEN = {
+    TOAST = "/toast", GOODLUCK = "/goodluck", FAIL = "/fail", SERIOUS = "/serious",
+    STOPATTACK = "/ceasefire", STINK = "/stink", SHAKE = "/shake", MOAN = "/moan",
+}
+
 -- The game has this gesture twice, with the same words. RASP is the one with a voice.
 local TWINS = { RASP = "RUDE" }
 
@@ -155,7 +167,7 @@ local TWINS = { RASP = "RUDE" }
 -- English ones are the tokens and these words.
 local ENGLISH = {}
 for word in ([[
-    applause attacktarget bad belch blood blow bravo brow cat catty chew cong congrats disappointed
+    applause attacktarget bad belch blood blow bravo brow cat catty ceasefire chew cong congrats disappointed
     disappointment doh doom excited eyeroll farewell fear feast fist flap followme food glad goodbye
     grats greetings hi holdit holler impatient knuckles lavish lay lie liedown lol mad objection pack
     palm peon pest pick pizza puzzled question rawr rdy retreat shindig shush silly sob sorry spoon
@@ -170,6 +182,27 @@ ns.emotes, ns.emotesByName, ns.byToken = {}, {}, byToken
 
 -- Any command of the emote, in small or capital letters: "/dance", "/DANSER"...
 function ns.ItemByCommand(command) return byToken[owner[ns.Fold(command)]] end
+
+-- They are ordinary slash commands. A word the game already uses stays the game's.
+local function AddHiddenCommands(commands)
+    for token, english in pairs(HIDDEN) do
+        if not commands[token] then   -- the client may list it one day
+            ENGLISH[token:lower()] = true
+            local list, name = {}, "EMOBAG_" .. token
+            for _, command in ipairs({ L["CMD_" .. token], english }) do
+                if not owner[ns.Fold(command)] then
+                    owner[ns.Fold(command)] = token
+                    list[#list + 1] = command
+                    _G["SLASH_" .. name .. #list] = command
+                end
+            end
+            if #list > 0 then
+                commands[token] = list
+                SlashCmdList[name] = function() ns.Play(byToken[token]) end
+            end
+        end
+    end
+end
 
 -- token -> its commands. When two emotes share a command, the game plays the last one, even if
 -- that one is missing.
@@ -193,6 +226,7 @@ local function ClientCommands()
             end
         end
     end
+    AddHiddenCommands(commands)
     return commands, order
 end
 

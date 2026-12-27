@@ -77,6 +77,12 @@ for locale in LOCALES:
         if locale == "frFR" and re.search(r"\w[:!?](?:\s|$)", value):
             errors.append(f"frFR: L.{key}: space missing before : ! or ?")
 
+    # Commands the addon adds: one word, in small letters, each its own.
+    commands = [value for key, value in strings.items() if key.startswith("CMD_")]
+    for command in commands:
+        if not re.fullmatch(r"/[^\W\d_]+", command) or command != command.lower() or commands.count(command) > 1:
+            errors.append(f"{locale}: {command} is not a good command")
+
     # Words that fill themselves in: distinct, and used by the starter lines in the client's language.
     words = [strings.get(f"WORD_{w}", english[f"WORD_{w}"]) for w in WORDS]
     if len(set(words)) != len(words):

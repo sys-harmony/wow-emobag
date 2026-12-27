@@ -82,6 +82,17 @@ L.HELP_ME          = "/emobag me <글>: {단어}를 채워 /me를 한 번 사용
 L.HELP_OPTIONS     = "/emobag options: 설정 열기"
 L.HELP_MINIMAP     = "/emobag minimap: 미니맵 버튼 숨기기 또는 표시"
 
+-- What to type for the emotes the game has no command for: one word, not one of the game's
+L.CMD_TOAST       = "/짠"
+L.CMD_GOODLUCK    = "/행운을"
+L.CMD_FAIL        = "/실패"
+L.CMD_SERIOUS     = "/진지"
+L.CMD_STOPATTACK  = "/사격중지"
+L.CMD_STINK       = "/냄새"
+L.CMD_SHAKE       = "/엉덩이"
+-- In Korean, the game's sentence offers a handshake
+L.CMD_MOAN        = "/악수"
+
 -- 인사
 E.WAVE      = { "손 흔들기", "엉뚱한 사람의 눈길을 끕니다. 사정거리 40미터." }
 E.HELLO     = { "안녕", "스스로 끝내야 하는 대화를 시작합니다." }

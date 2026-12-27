@@ -82,6 +82,16 @@ L.HELP_ME          = "/emobag me <Text>: ein /me einmal ausführen, mit ausgefü
 L.HELP_OPTIONS     = "/emobag options: Optionen öffnen"
 L.HELP_MINIMAP     = "/emobag minimap: Minikartensymbol aus- oder einblenden"
 
+-- What to type for the emotes the game has no command for: one word, not one of the game's
+L.CMD_TOAST       = "/anstoßen"
+L.CMD_GOODLUCK    = "/vielglück"
+L.CMD_FAIL        = "/versagt"
+L.CMD_SERIOUS     = "/ernst"
+L.CMD_STOPATTACK  = "/feuerpause"
+L.CMD_STINK       = "/stinken"
+L.CMD_SHAKE       = "/wackeln"
+L.CMD_MOAN        = "/stöhn"
+
 -- Höflichkeiten
 E.WAVE      = { "Winken", "Erregt die Aufmerksamkeit der falschen Person. 40 Meter Reichweite." }
 E.HELLO     = { "Hallo", "Beginnt ein Gespräch, das Ihr auch beenden müsst." }

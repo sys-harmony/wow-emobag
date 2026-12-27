@@ -40,6 +40,8 @@ The client's emotes are read at login from its own globals (`EMOTE1_TOKEN`, `EMO
 
 The client's list is the one of modern WoW, and Forever only has the emotes of Classic: the others would do nothing. They are in `MISSING`, in `Emotes.lua`. `tools/sentences.py` compares both lists with the game's files.
 
+The other way round, the game has eight emotes that the client's list lacks. They are in `HIDDEN`, with an English command; the one in the client's language is `L.CMD_<TOKEN>`. Both are registered as slash commands of the addon, which come before the emotes in the chat box: pick a word that no emote of that language uses. If one is taken anyway, the emote keeps its other command.
+
 An emote the client lacks is left out; one that `Emotes.lua` does not know goes to the Silly pouch with a default icon.
 
 ## Saved data
